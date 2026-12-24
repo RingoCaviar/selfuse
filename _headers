@@ -1,3 +1,5 @@
+/food/howtocook/*
+  Cache-Control: public, max-age=300
 /food/laoxiangji/*
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /food/hen.svg
@@ -6,7 +8,7 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /calculator/
   Cache-Control: public, max-age=60, stale-while-revalidate=300
-/fanqietang/
+/food/fanqietang/
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /maria.svg
   Cache-Control: public, max-age=86400

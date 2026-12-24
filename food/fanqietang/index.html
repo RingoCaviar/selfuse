@@ -11,10 +11,10 @@
       --bg-subtle: #F3EFEA;
       --text: #1D1D1F;
       --text-secondary: #5C5750;
-      --text-muted: #8E8880;
-      --accent: #C44536;
+      --text-muted: #686159;
+      --accent: #AE392C;
       --accent-soft: #F9EAE8;
-      --gold: #C89F66;
+      --gold: #855B24;
       --gold-soft: #FBF4E9;
       --celery: #4A7C59;
       --celery-soft: #ECF3EE;
@@ -174,7 +174,7 @@
       left: 0;
       right: 0;
       text-align: center;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.12em;
       color: var(--text-muted);
@@ -226,7 +226,7 @@
     }
 
     .metric-label {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--text-muted);
       font-weight: 500;
     }
@@ -238,7 +238,7 @@
     }
 
     .metric-sub {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -256,7 +256,7 @@
     }
 
     .section-kicker {
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
@@ -344,7 +344,7 @@
     }
 
     .meat-pill-tag {
-      font-size: 10.5px;
+      font-size: 12px;
       opacity: 0.72;
       white-space: nowrap;
     }
@@ -743,7 +743,7 @@
     }
 
     .step-phase-tag {
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
@@ -918,23 +918,27 @@
       font-size: 12px;
       color: var(--text-muted);
     }
-  </style>
-  <link rel="icon" href="../maria.svg">
-  <link rel="stylesheet" href="../home.css">
+  #soupMode{margin:12px 0 18px}#soupMode button{min-height:44px;font-size:14px} </style>
+  <link rel="icon" href="../../maria.svg">
+  <link rel="stylesheet" href="../../home.css">
 </head>
 <body>
   <div class="app-shell">
     <!-- 顶部极简导航 -->
     <header class="topbar">
       <div class="topbar-brand">
-        <a class="mv-home" href="../"><img src="../maria.svg" width="34" height="34" alt="">← 返回首页</a>
+        <a class="mv-home" href="../../"><img src="../../maria.svg" width="34" height="34" alt="">← 返回首页</a>
       </div>
       <span style="color:var(--text)">HOME HOTPOT</span>
     </header>
 
     <!-- Hero 区域 -->
     <section class="hero">
-      <div class="hero-eyebrow">复刻经典 · 居家暖胃特辑</div>
+      <div class="hero-eyebrow">海底捞风味 · 家庭试作</div>
+      <div class="segmented" id="soupMode" role="group" aria-label="选择汤底">
+        <button class="seg-btn active" data-base="pack" aria-pressed="true">A1 · 品牌底料版</button>
+        <button class="seg-btn" data-base="fresh" aria-pressed="false">A2 · 纯手工版</button>
+      </div>
       <h1 class="hero-title">
         灵魂<span id="heroMeatTitle" class="accent">牛肉粒</span> + 浓厚番茄汤
       </h1>
@@ -1016,9 +1020,9 @@
           <span class="metric-sub" id="metricTimeNote">含腌制</span>
         </div>
         <div class="metric-item">
-          <span class="metric-label">每份热量</span>
-          <span class="metric-value tabular" id="metricCal">~390 kcal</span>
-          <span class="metric-sub">动态估算</span>
+          <span class="metric-label">每份用液量</span>
+          <span class="metric-value">500 ml</span>
+          <span class="metric-sub" id="metricCal"></span>
         </div>
         <div class="metric-item">
           <span class="metric-label">酸甜指数</span>
@@ -1104,7 +1108,7 @@
 
         <div class="ing-card">
           <div class="ing-card-head">
-            <h3 class="ing-card-title">浓厚番茄汤底</h3>
+            <h3 class="ing-card-title" data-soup>品牌底料与鲜番茄</h3>
             <span class="ing-card-count" id="countSoup">0 项</span>
           </div>
           <ul class="ing-list" id="listSoup"></ul>
@@ -1185,7 +1189,7 @@
         kcalPerServing: 390,
         totalTime: '35 分钟',
         timeNote: '含腌制20分',
-        heroDesc: '牛里脊或牛霖逆纹切丁，沿用微甜五香卤制工艺，搭配熬成沙状的浓厚番茄红汤与脆爽芹菜丁，1:1 复刻门店经典。',
+        heroDesc: '牛肉逆纹切小丁，炒熟后和芹菜碎一起铺在碗底，趁热浇汤。',
         marinateSec: 1200,
         panSec: 180,
         airSec: 480,
@@ -1318,20 +1322,24 @@
       }
     };
 
-    const SOUP_BASE = [
-      { id: 's-tomato', name: '熟透沙瓤大番茄', base: 4.5, unit: '个', extraBase: 800, extraUnit: 'g' },
-      { id: 's-onion', name: '洋葱（切细末）', base: 0.5, unit: '个' },
-      { id: 's-scallion', name: '大葱段', base: 2, unit: '段' },
-      { id: 's-ginger', name: '生姜片', base: 3, unit: '片' },
-      { id: 's-garlic', name: '大蒜瓣', base: 3, unit: '瓣' },
-      { id: 's-paste', name: '新疆番茄酱', base: 3.5, unit: '大勺', flavorKey: 'paste' },
-      { id: 's-butter', name: '黄油（增香核心）', base: 15, unit: 'g', round5: true },
-      { id: 's-sugar', name: '白糖', base: 1.5, unit: '大勺', flavorKey: 'sugar' },
-      { id: 's-salt', name: '食盐', base: 1, unit: '小勺' },
-      { id: 's-umami', name: '鸡精 / 松茸鲜', base: 1, unit: '小勺' },
-      { id: 's-pepper', name: '白胡椒粉', base: 0.5, unit: '小勺' },
-      { id: 's-water', name: '开水或高汤', base: 1000, unit: 'ml', round10: true }
-    ];
+    function soupBase(){
+      const flavor=state.flavor
+      const tomato={id:'s-tomato',name:'熟透的番茄',base:state.base==='pack'?200:500,unit:'g'}
+      const sugar={id:'s-sugar',name:'白糖（尝味后酌加）',base:flavor==='sweet'?8:4,unit:'g'}
+      if(state.base==='pack')return [
+        {id:'s-pack',name:'海底捞番茄火锅底料',base:200,unit:'g'},
+        {id:'s-water',name:'水',base:1000,unit:'ml'},tomato,
+        ...(flavor==='sweet'?[sugar]:flavor==='sour'?[{id:'s-vinegar',name:'米醋（出锅前酌加）',base:5,unit:'ml'}]:[])
+      ]
+      return [tomato,
+        {id:'s-paste',name:'无糖浓缩番茄膏',base:flavor==='sour'?90:70,unit:'g'},
+        {id:'s-oil',name:'植物油',base:15,unit:'ml'},
+        {id:'s-onion',name:'洋葱末',base:60,unit:'g'},
+        {id:'s-ginger',name:'姜末',base:5,unit:'g'},
+        {id:'s-stock',name:'无盐鸡高汤',base:1000,unit:'ml'},
+        {id:'s-salt',name:'盐（分次尝味）',base:4,unit:'g'},
+        ...(flavor==='sour'?[]:[sugar])]
+    }
 
     const GARNISH_BASE = [
       { id: 'g-celery', name: '芹菜粒（脆爽解腻）', base: 40, unit: 'g', round5: true },
@@ -1349,7 +1357,7 @@
       meat: 'beef',
       porkSub: 'collar',
       servings: 2,
-      flavor: 'balanced',
+      base:'pack', flavor:'balanced',
       method: 'pan',
       checked: new Set(),
       doneSteps: new Set()
@@ -1445,11 +1453,13 @@
       const cfg = MEAT_CONFIG[state.meat];
       const fc = FLAVOR_CONFIG[state.flavor];
       document.getElementById('heroMeatTitle').textContent = cfg.name;
-      document.getElementById('heroSubtitle').textContent = cfg.heroDesc;
-      document.getElementById('metricTime').textContent = cfg.totalTime;
+      const pack=state.base==='pack'
+      document.getElementById('heroSubtitle').textContent=(pack?'用现成底料定味，补一点鲜番茄果肉。':'先炒香浓缩番茄膏，再用鸡高汤慢煮鲜番茄。')+cfg.heroDesc
+      document.querySelector('.ing-card-title[data-soup]').textContent=pack?'品牌底料与鲜番茄':'手工番茄汤底'
+      document.getElementById('metricTime').textContent = '约'+(parseInt(cfg.totalTime)+(pack?-5:5))+' 分钟';
       document.getElementById('metricTimeNote').textContent = cfg.timeNote;
-      document.getElementById('metricCal').textContent = `~${cfg.kcalPerServing} kcal`;
-      document.getElementById('metricFlavor').textContent = fc.index;
+      document.getElementById('metricCal').textContent=pack?'水':'无盐鸡高汤'
+      document.getElementById('metricFlavor').textContent={balanced:'平衡',sweet:'偏甜',sour:'偏酸'}[state.flavor]
       document.getElementById('metricFlavorNote').textContent = fc.note;
       renderBowlSvgMeat();
     }
@@ -1502,10 +1512,11 @@
       };
 
       buildList('listMeat', 'countMeat', cfg.marinadeItems);
-      buildList('listSoup', 'countSoup', SOUP_BASE);
+      const baseItems=soupBase()
+      buildList('listSoup', 'countSoup', baseItems);
       buildList('listGarnish', 'countGarnish', GARNISH_BASE);
 
-      const allIds = [...cfg.marinadeItems, ...SOUP_BASE, ...GARNISH_BASE].map(i => i.id);
+      const allIds = [...cfg.marinadeItems, ...baseItems, ...GARNISH_BASE].map(i => i.id);
       const total = allIds.length;
       const done = allIds.filter(id => state.checked.has(id)).length;
       document.getElementById('prepDone').textContent = done;
@@ -1515,11 +1526,11 @@
 
     function getSteps() {
       const cfg = MEAT_CONFIG[state.meat];
-      const fc = FLAVOR_CONFIG[state.flavor];
-      const ratio = state.servings / 2;
-      const pasteAmt = formatNum(3.5 * ratio * fc.paste);
-      const sugarAmt = formatNum(1.5 * ratio * fc.sugar);
-      const waterAmt = Math.round((1000 * ratio) / 10) * 10;
+      const pack=state.base==='pack'
+      const items=soupBase()
+      const amount=id=>items.find(item=>item.id===id)?.base*state.servings/2
+      const sugar=amount('s-sugar'),vinegar=amount('s-vinegar')
+      const adjust=sugar?'尝味后分次加糖，最多先试 '+sugar+' g。':vinegar?'关火后分次加米醋，最多先试 '+vinegar+' ml。':'先尝原味，不额外加糖。'
 
       const step1 = state.meat === 'spam'
         ? {
@@ -1566,22 +1577,22 @@
         {
           id: 'step-peel',
           phase: 'Stage 02 · 番茄汤底',
-          title: '番茄划十字烫皮',
-          desc: '番茄划十字花刀，开水烫 <mark>30 秒</mark> 去皮。一半切碎丁，一半打成泥让汤底更浓稠。',
+          title:'处理鲜番茄',
+          desc:'取 '+amount('s-tomato')+' g 番茄，划十字，开水烫 30 秒后去皮。'+(pack?'切小块备用。':'一半切丁，一半打成泥。'),
           sec: 30
         },
         {
           id: 'step-stir',
           phase: 'Stage 02 · 番茄汤底',
-          title: '黄油爆香炒出番茄沙',
-          desc: '黄油融化下洋葱末与葱姜蒜炒香，倒入番茄丁与泥，加盐加速出汁，中小火熬成泥状。'
+          title:pack?'煮开水，再调底料':'小火炒出番茄香',
+          desc:pack?'煮沸 '+amount('s-water')+' ml 水，调入 '+amount('s-pack')+' g 底料，搅匀。不同规格以包装说明为准。':'植物油炒软洋葱和姜末，下 '+amount('s-paste')+' g 番茄膏，小火炒到油色转红。再加番茄丁和泥，炒到果肉变软。'
         },
         {
           id: 'step-boil',
           phase: 'Stage 02 · 番茄汤底',
-          title: '调味融合熬煮浓汤',
-          desc: `加入 <mark>${pasteAmt} 大勺番茄酱</mark>、<mark>${sugarAmt} 大勺白糖</mark>与白胡椒粉，冲入 <mark>${waterAmt}ml 开水/高汤</mark>，煮沸后转中小火熬 <mark>10 分钟</mark>。`,
-          sec: 600
+          title:pack?'煮软番茄，尝味':'加鸡汤小火慢煮',
+          desc:(pack?'放入鲜番茄，重新煮开后小火煮约 5 分钟。底料已调味，先不加盐。':'倒入 '+amount('s-stock')+' ml 无盐鸡高汤，煮开后小火煮 15 分钟，分次加盐。')+adjust,
+          sec:pack?300:900
         },
         {
           id: 'step-serve',
@@ -1634,8 +1645,8 @@
       const cfg = MEAT_CONFIG[state.meat];
       document.getElementById('chefTipsList').innerHTML = `
         <li>${cfg.tipExtra}</li>
-        <li><strong>新疆番茄酱 + 黄油 + 白糖</strong>是还原门店复合风味的核心铁三角，切勿省略。</li>
-        <li>番茄<strong>一半切碎丁、一半打成泥</strong>，既保留果肉感又让汤底浓稠挂勺。</li>
+        <li>${state.base==='pack'?'参考<a target="_blank" rel="noreferrer" href="https://yihaius.com/zh/products/tomato-hotpot-soup-base">颐海海外版包装用法</a>，200 克底料配约 1 升水，鲜番茄为家庭加料。':'选无糖浓缩番茄膏，不用甜味番茄沙司。参考 <a target="_blank" rel="noreferrer" href="https://thewoksoflife.com/tomato-hot-pot-soup-base/">The Woks of Life</a> 和 <a target="_blank" rel="noreferrer" href="https://www.asiancookingmom.com/hot-pot-soup-base-tomato-flavor/">Asian Cooking Mom</a> 的做法。'}</li>
+        <li>两版均为家庭试作，调味和用量可调整，未获得门店内部配方。</li>
         <li>碗底的<strong>脆爽芹菜粒与香菜末</strong>是解腻提亮整碗热汤的灵魂。</li>
       `;
     }
@@ -1672,13 +1683,15 @@
         if (b) { b.textContent = '暂停'; b.classList.add('running'); }
         t.iv = setInterval(() => {
           t.rem--;
-          if (d) d.textContent = formatTime(Math.max(0, t.rem));
+          const display=document.getElementById('tt-'+id);
+          if (display) display.textContent = formatTime(Math.max(0, t.rem));
           if (t.rem <= 0) {
             clearInterval(t.iv);
             t.running = false;
             t.finished = true;
-            w?.classList.add('finished');
-            if (b) { b.textContent = '完成'; b.classList.remove('running'); }
+            document.getElementById('tw-'+id)?.classList.add('finished');
+            const button=document.getElementById('tb-'+id);
+            if (button) { button.textContent = '完成'; button.classList.remove('running'); }
           }
         }, 1000);
       }
@@ -1721,7 +1734,21 @@
         renderIngredients(true);
       });
     });
-
+    document.querySelectorAll('#soupMode button').forEach(btn=>btn.onclick=()=>{
+      if(state.base===btn.dataset.base)return
+      state.base=btn.dataset.base
+      for(const other of document.querySelectorAll('#soupMode button')){
+        other.classList.toggle('active',other===btn)
+        other.setAttribute('aria-pressed',String(other===btn))
+      }
+      for(const id of state.checked)if(id.startsWith('s-'))state.checked.delete(id)
+      for(const id of ['step-peel','step-stir','step-boil','step-serve']){
+        state.doneSteps.delete(id)
+        clearInterval(timers[id]?.iv)
+        delete timers[id]
+      }
+      renderAll()
+    })
     document.querySelectorAll('#flavorSeg .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.flavor = btn.dataset.flavor;

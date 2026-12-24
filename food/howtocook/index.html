@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程序员做饭指南 · MariaViVi</title>
+<link rel="icon" href="pot.svg">
+<link rel="stylesheet" href="cook.css">
+<script defer src="catalog.js"></script>
+<script defer src="../dish-art.js"></script>
+<script defer src="cook.js"></script>
+</head>
+<body>
+<header><a href="../../"><img width="40" height="40" src="../../maria.svg" alt="">返回首页</a><a href="../../#food">美食区 ↗</a></header>
+<main>
+<section id="directory">
+<div class="cover">
+  <b>HowToCook</b>
+  <h1>程序员做饭指南</h1>
+  <p id="summary">正在读取食谱…</p>
+  <img src="pot.svg" alt="">
+</div>
+<div class="controls">
+  <label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜菜名或食材，如鸡蛋 番茄" aria-label="搜索菜名或食材"></label>
+  <select aria-label="按烹饪难度筛选"><option value="">全部难度</option></select>
+  <button id="saved" aria-pressed="false">♡ 收藏</button>
+  <button id="random">随机选菜</button>
+</div>
+<nav aria-label="食谱分类"></nav>
+<div class="bar"><h2 id="title">全部食谱</h2><span id="total" aria-live="polite"></span></div>
+<div id="list"></div>
+<div id="empty" hidden><p>当前条件下没有食谱</p><button id="clear">清空筛选</button></div>
+<button id="more" hidden>显示更多</button>
+</section>
+<article hidden></article>
+</main>
+<footer>食谱来自 <a href="https://github.com/Anduin2017/HowToCook" target="_blank" rel="noreferrer">Anduin2017 / HowToCook ↗</a> · <a href="https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/LICENSE" target="_blank" rel="noreferrer">Unlicense</a></footer>
+</body></html>

@@ -9,20 +9,8 @@ const favorites = new Set()
 try {JSON.parse(localStorage.getItem('mv-cookbook')||'[]').forEach(x=>favorites.add(x))} catch {}
 let group='全部', saved=false, matches=[], scrollTopBefore=0
 const catalog=$('#catalog'), article=$('article'), query=$('#query'), only=$('#only')
-const dishTypes = [
-  [/番茄|西红柿/,'🍅'],[/鸡蛋|蒸蛋|蛋花|茶叶蛋/,'🥚'],[/虾/,'🦐'],[/鱼/,'🐟'],
-  [/馄饨|饺|包子/,'🥟'],[/牛肉|牛腩|牛排/,'🥩'],[/茄子/,'🍆'],[/豌豆|豆角/,'🫛'],
-  [/玉米/,'🌽'],[/蘑菇|香菇|菌|木耳/,'🍄'],[/南瓜|红薯/,'🍠'],[/土豆/,'🥔'],
-  [/黄瓜/,'🥒'],[/白菜|青菜|时蔬|菜心|包菜/,'🥬'],[/面条|面$|拌面/,'🍜'],
-  [/饭/,'🍚'],[/鸡腿|鸡翅|鸡块/,'🍗'],[/牛奶|酸奶|豆浆/,'🥛'],[/茶/,'🍵']
-]
-const categoryArt = {炒菜:'🍳',蒸菜:'🥢',汤:'🥣',主食:'🍚',早餐:'🥚',凉拌:'🥗',炖菜:'🍲',卤菜:'🍖',砂锅菜:'🥘',煮锅:'🍲',烫菜:'🥬',炸品:'🍤',烤类:'🍗',饮品:'🥤',配料:'🧂'}
 function decorate(parent,dish){
-  const art=document.createElement('span')
-  art.className='dish'
-  art.setAttribute('aria-hidden','true')
-  art.textContent=dishTypes.find(([pattern])=>pattern.test(dish.name))?.[1]||categoryArt[dish.cat]
-  parent.prepend(art)
+  parent.prepend(dishArt(dish,'dish'))
 }
 function icon(parent,id){
   const ns='http://www.w3.org/2000/svg'
@@ -120,7 +108,10 @@ function detail(dish){
       for(const row of rows)add(steps,'li',row)
     }
   }
-  add(article,'a','查看这道菜的原始资料 ↗').href=base+dish.cat+'/'+encodeURIComponent(dish.name)+'.md'
+  const source=add(article,'a','查看这道菜的原始资料 ↗')
+  source.href=base+dish.cat+'/'+encodeURIComponent(dish.name)+'.md'
+  source.target='_blank'
+  source.rel='noopener noreferrer'
 }
 function route(){
   let dish

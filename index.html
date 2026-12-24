@@ -6,7 +6,7 @@
 <link rel="icon" href="maria.svg">
 <link rel="prefetch" href="food/laoxiangji/">
 <link rel="prefetch" href="calculator/">
-<link rel="prefetch" href="fanqietang/">
+<link rel="prefetch" href="food/fanqietang/">
 <link rel="prefetch" href="home.css">
 <style>
 *{box-sizing:border-box}
@@ -34,20 +34,17 @@ p{margin-top:4px}
 figure{display:grid;place-items:center;margin:0;border-radius:16px;width:62px;height:62px;flex:none;background:#dce7ff;font-size:3.8px}
 .food{background:#ffdfc7}
 .hen{background:#ffdb81}
+.cook{background:#dbeadd}
+.cook img{width:86%}
 .hen img{width:92%}
 footer{border-top:1px solid #deded7;margin:70px 0 22px;padding-top:18px}
-.calc,.tomato{transition:scale .25s}
+.calc{transition:scale .25s}
 @media(prefers-reduced-motion:no-preference){a:hover figure>div{scale:1.07}}
 .calc{width:8em;background:linear-gradient(130deg,#6e8aff,#3957cf);border-radius:1.2em;padding:.85em;transform:rotate(-12deg);box-shadow:0 .5em #263a93,-.4em 1.1em 1.1em #34488e44,inset .15em .18em .25em #ffffff66}
 .screen{background:#e5efff;border-radius:.35em;text-align:right;padding:0 .4em;color:#233773;font:bold 1.5em/1.55 monospace;box-shadow:inset 0 .12em .1em #122a7355}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin:.7em 0 .25em}
 i{background:#fff;border-radius:.42em;height:1.6em;box-shadow:0 .2em #c1cdf6}
 i:last-child{background:#ffbf55;box-shadow:0 .2em #cd762e}
-.tomato{position:relative;width:11em;height:9em;border-radius:48% 52% 50% 50% / 44% 44% 56% 56%;transform:rotate(12deg);background:radial-gradient(ellipse at 25% 32%,#ffc1a3 0%,transparent 13%),radial-gradient(ellipse at 36% 24%,#ff8952,#f43919 55%,#be220f 80%);box-shadow: .6em 1em 1em -.45em #a6381959,inset -.3em -.35em .55em #ff925466}
-.tomato:before,.tomato span{content:"";position:absolute;top:.2em;left:49%;width:3.8em;height:1.55em;border-radius:100% 0;background:linear-gradient(155deg,#95ad3b,#265725);transform-origin:left center;transform:rotate(22deg)}
-.tomato span{transform:scaleX(-1) rotate(12deg)}
-.tomato span+span{transform:rotate(77deg) scale(.72);background:#39632b}
-.tomato:after{content:"";position:absolute;left:48%;top:-1.55em;width:1.1em;height:2.5em;border-radius:90% 15%;border-left:.65em solid #39632b;transform:rotate(20deg)}
 @media(max-width:980px){
  body{max-width:660px}
  nav{grid-template-columns:1fr;gap:26px}
@@ -76,8 +73,12 @@ i:last-child{background:#ffbf55;box-shadow:0 .2em #cd762e}
     <figure class="hen"><img src="food/hen.svg" alt=""></figure>
     <div class="info"><div><h3>老乡鸡食谱</h3><p>按菜名或食材查找配方</p></div></div>
   </a>
-  <a href="fanqietang/" data-category="food">
-    <figure class="food" aria-hidden="true"><div class="tomato"><span></span><span></span></div></figure>
+  <a href="food/howtocook/" data-category="food">
+    <figure class="cook"><img src="food/howtocook/pot.svg" alt=""></figure>
+    <div class="info"><div><h3>程序员做饭指南</h3><p>HowToCook · 374 道食谱</p></div></div>
+  </a>
+  <a href="food/fanqietang/" data-category="food">
+    <figure class="food" aria-hidden="true"><img width="50" height="50" src="food/tomato-soup.svg" alt=""></figure>
     <div class="info"><div><h3>海底捞番茄汤</h3><p>浓厚番茄汤与牛肉粒</p></div></div>
   </a>
 </section>
