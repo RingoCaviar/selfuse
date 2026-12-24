@@ -4,6 +4,10 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /food/hen.svg
   Cache-Control: public, max-age=86400
+/food/kitchen.js
+  Cache-Control: public, max-age=300
+/food/kitchen.css
+  Cache-Control: public, max-age=300
 /
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /calculator/
@@ -14,5 +18,11 @@
   Cache-Control: public, max-age=86400
 /home.css
   Cache-Control: public, max-age=3600
+/hub.css
+  Cache-Control: public, max-age=300
+/hub.js
+  Cache-Control: public, max-age=300
+/apps/*
+  Cache-Control: public, max-age=300
 /chart-4.4.1.js
   Cache-Control: public, max-age=31536000, immutable

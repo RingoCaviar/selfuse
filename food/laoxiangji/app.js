@@ -64,7 +64,10 @@ $('#saved').onclick=()=>{saved=!saved;list()}
 $('#reset').onclick=()=>{query.value='';group='全部';saved=only.checked=false;list()}
 $('#random').onclick=()=>{
   const pool=matches.filter(d=>d.steps)
-  if(pool.length)location.hash=path(pool[Math.floor(Math.random()*pool.length)])
+  kitchen.choose(pool,d=>({
+    url:path(d),meta:'老乡鸡 · '+d.cat,
+    items:d.parts.filter(p=>ingredients(p.title)).flatMap(p=>p.rows).slice(0,4).join('、')
+  }))
 }
 function detail(dish){
   article.replaceChildren()
@@ -85,8 +88,10 @@ function detail(dish){
     else favorites.add(id)
     try{ localStorage.setItem('mv-cookbook',JSON.stringify([...favorites])) }catch{save.title='仅本次浏览有效'}
     status()
+    kitchen.pop(save)
   }
   decorate(add(article,'h1',dish.name),dish)
+  const guide=[]
   add(article,'p','老乡鸡 / '+dish.cat+' · '+(dish.steps?'门店配方':'资料条目')).className='note'
   add(article,'aside',dish.steps?'保留门店批量用量，部分步骤涉及预制品。备好一项食材就可以勾选一项。':'原资料未列制作步骤，以下仅列已披露信息。')
   for(const {title,rows} of dish.parts){
@@ -105,13 +110,17 @@ function detail(dish){
       for(const row of rows)add(panel,'span',row)
     }else if(rows.length){
       const steps=add(article,'ol')
-      for(const row of rows)add(steps,'li',row)
+      for(const row of rows){
+        const node=add(steps,'li',row)
+        if(dish.steps)guide.push({title:title==='步骤'?'':title,node})
+      }
     }
   }
   const source=add(article,'a','查看这道菜的原始资料 ↗')
   source.href=base+dish.cat+'/'+encodeURIComponent(dish.name)+'.md'
   source.target='_blank'
   source.rel='noopener noreferrer'
+  kitchen.setup(article,dish.name,guide)
 }
 function route(){
   let dish

@@ -51,7 +51,10 @@ query.oninput=level.onchange=()=>renderList()
 $('#saved').onclick=()=>{savedOnly=!savedOnly;renderList()}
 $('#more').onclick=()=>{limit+=24;renderList(false)}
 $('#clear').onclick=()=>{category=level.value=query.value='';savedOnly=false;renderList()}
-$('#random').onclick=()=>{if(results.length)location.hash=results[Math.floor(Math.random()*results.length)].id}
+$('#random').onclick=()=>kitchen.choose(results,d=>({
+  url:'#'+d.id,meta:groups[d.group]+' · 难度 '+d.stars+' 星',
+  items:d.ingredients.replace(/[（(][^）)]*[）)]/g,'').split(/\s+/).filter(Boolean).slice(0,4).join('、')
+}))
 async function getBundle(name){
   if(!cache.has(name)){
     const response=await fetch('recipes/'+name+'.json')
@@ -62,6 +65,7 @@ async function getBundle(name){
 }
 function showContent(d,record){
   const [path,kcal,intro,ingredients,amount,steps,extra]=record
+  let guide=[]
   add(article,'p',groups[d.group]+' · 难度 '+d.stars+' 星 · 原谱预估 '+kcal+'（份量见原谱）').className='note'
   for(const [heading,html] of [['',intro],['原料与工具',ingredients],['用量与配比',amount],['制作步骤',steps],['补充说明',extra]]){
     if(!html)continue
@@ -69,6 +73,7 @@ function showContent(d,record){
     const body=add(article,'div')
     // Only repository-local, pre-escaped recipe markup is rendered here.
     body.innerHTML=html
+    if(heading==='制作步骤')guide=kitchen.stepsFrom(body)
     if(heading==='原料与工具'){
       body.className='checks'
       for(const li of body.querySelectorAll('ul li')){
@@ -84,6 +89,7 @@ function showContent(d,record){
   source.href='https://github.com/Anduin2017/HowToCook/blob/'+edition+'/'+path.split('/').map(encodeURIComponent).join('/')
   source.target='_blank'
   source.rel='noreferrer'
+  kitchen.setup(article,d.name,guide)
 }
 let directoryY=0
 async function route(){
@@ -116,6 +122,7 @@ async function route(){
     if(favorites.has(d.id))favorites.delete(d.id)
     else favorites.add(d.id)
     update()
+    kitchen.pop(star)
     try{localStorage.setItem('mv-howtocook',JSON.stringify([...favorites]))}catch{star.title='仅本次浏览有效'}
   }
   add(article,'h1',d.name).prepend(dishArt(d,'thumb'))

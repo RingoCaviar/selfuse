@@ -1,15 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210">
+<style>
+@media(prefers-reduced-motion:no-preference){
+ #wing{transform-origin:124px 128px;animation:wave .55s .32s ease-in-out 2}
+ #eye{transform-origin:99px 83px;animation:blink 1.7s .3s 2}
+}
+@keyframes wave{50%{transform:rotate(-23deg)}}
+@keyframes blink{0%,73%,85%,100%{transform:scaleY(1)}79%{transform:scaleY(.12)}}
+</style>
 <ellipse cx="128" cy="189" rx="85" ry="8" fill="#b9622326"/>
 <g stroke="#492f22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M116 168v18l-10 4m10-4 10 3m25-18v15l-11 3m11-3 9 4" fill="none"/>
 <path fill="#e95231" d="M110 53C75 18 116 5 128 30C133 0 173 10 155 39C183 26 193 58 161 65Z"/>
 <path fill="#fffaf0" d="M178 107C211 89 217 58 229 77Q238 92 219 113C250 102 237 138 209 143C191 195 74 192 61 138C47 84 83 41 130 41C167 41 180 76 178 107Z"/>
-<path fill="#ffe2aa" d="M117 129Q142 140 178 116C188 130 178 142 166 145Q166 159 146 158C128 158 115 146 117 129Z"/>
+<path id="wing" fill="#ffe2aa" d="M117 129Q142 140 178 116C188 130 178 142 166 145Q166 159 146 158C128 158 115 146 117 129Z"/>
 <path fill="#e95231" d="M67 103C38 121 73 145 76 109Z"/>
 <path fill="#ffaa21" d="M76 88Q57 83 40 101L73 107Z"/>
 <path d="M45 101H65"/>
 </g>
-<ellipse cx="99" cy="83" rx="6" ry="8" fill="#35211c"/><circle cx="101" cy="80" r="2" fill="white"/>
+<g id="eye"><ellipse cx="99" cy="83" rx="6" ry="8" fill="#35211c"/><circle cx="101" cy="80" r="2" fill="white"/></g>
 <ellipse cx="110" cy="101" rx="12" ry="7" fill="#ffb4a3"/>
 <path d="M27 50l5 12 12 4-12 4-5 13-4-13-12-4 12-4zm183-30 6 16 15 5-15 5-6 16-5-16-15-5 15-5z" fill="#fff"/>
 </svg>

@@ -56,6 +56,7 @@ async function run(){
     const pages=[...current.files.keys()].filter(x=>x.endsWith('/index.html')).map(x=>x.slice(0,-10)).sort()
     await page.goto(origin+'/')
     if(test){
+      await require('./check-hub.cjs')(page,origin)
       await page.click('a[href="food/fanqietang/"]')
       await page.click('.mv-home')
       if(page.url()!==origin+'/')throw Error('home')
@@ -72,6 +73,7 @@ async function run(){
           if(await page.innerText('#tt-step-boil')!==(mode==='pack'?'05:00':'15:00'))throw Error('timer')
         }
       }
+      await require('./check-food.cjs')(page,origin)
       if(process.argv.includes('--sources')){
         await page.goto(origin+'/food/laoxiangji/')
         const [source]=await Promise.all([ctx.waitForEvent('page'),page.click('footer a')])

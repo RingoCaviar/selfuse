@@ -921,6 +921,8 @@
   #soupMode{margin:12px 0 18px}#soupMode button{min-height:44px;font-size:14px} </style>
   <link rel="icon" href="../../maria.svg">
   <link rel="stylesheet" href="../../home.css">
+  <link rel="stylesheet" href="../kitchen.css">
+  <script defer src="../kitchen.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -948,6 +950,7 @@
 
       <!-- 自定义 SVG 陶艺汤碗插画 -->
       <div class="bowl-card">
+        <button type="button" id="stir" aria-label="搅一搅番茄汤，查看下一条小贴士" aria-controls="stirTip">
         <svg id="bowlSvg" viewBox="0 0 320 225" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="日式陶艺番茄汤碗插画">
           <defs>
             <linearGradient id="tomatoSoup" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -976,9 +979,11 @@
           <ellipse cx="160" cy="208" rx="88" ry="9" fill="#1D1D1F" fill-opacity="0.06" />
 
           <!-- 木勺 -->
+          <g id="spoon">
           <g transform="rotate(24 224 92)">
             <rect x="216" y="44" width="12" height="84" rx="6" fill="#C89F66" />
             <rect x="219" y="48" width="3.5" height="60" rx="2" fill="#E3C393" opacity="0.6" />
+          </g>
           </g>
 
           <path d="M122 190 C122 204, 198 204, 198 190 L190 178 L130 178 Z" fill="#C7BEB2" />
@@ -991,6 +996,7 @@
 
           <ellipse cx="122" cy="101" rx="22" ry="4" fill="#FFFFFF" fill-opacity="0.16" />
           <ellipse cx="198" cy="116" rx="16" ry="3" fill="#FFFFFF" fill-opacity="0.12" />
+          <ellipse id="ripple" cx="160" cy="109" rx="88" ry="21" fill="none" stroke="#ffe8af" stroke-width="2" opacity="0"/>
 
           <g id="svgMeatLayer"></g>
 
@@ -1009,6 +1015,9 @@
             <ellipse cx="196" cy="104" rx="1.8" ry="0.9" transform="rotate(-18 196 104)" />
           </g>
         </svg>
+        <span>搅一搅，看小贴士</span>
+        </button>
+        <p id="stirTip" aria-live="polite"></p>
         <div class="bowl-caption">SELECTED · <strong id="bowlCaptionText">BEEF CUBES</strong></div>
       </div>
 
@@ -1134,6 +1143,7 @@
         <span class="section-desc tabular">已完成 <strong id="stepDoneNum" style="color: var(--celery);">0</strong> / <span id="stepTotalNum">6</span></span>
       </div>
 
+      <button type="button" class="k-btn k-main" id="soupGuide">大字跟做</button>
       <div class="steps-timeline" id="stepsContainer"></div>
     </section>
 
@@ -1449,7 +1459,29 @@
         : '猪里脊脂肪更低、口感紧实嫩滑，腌制时建议多淋半勺食用油锁水。';
     }
 
+    let tipIndex=0
+    document.getElementById('stir').onclick=()=>{
+      const tips=getSteps().slice(2)
+      const tip=tips[tipIndex++ % tips.length]
+      document.getElementById('stirTip').textContent=tip.desc
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+      const motion={duration:850,easing:'ease-in-out'}
+      document.getElementById('spoon').animate([
+        {transform:'none'},{transform:'translate(-36px,-9px) rotate(-12deg)'},
+        {transform:'translate(-85px,1px) rotate(-34deg)'},
+        {transform:'translate(-41px,9px) rotate(-15deg)'},{transform:'none'}
+      ],motion)
+      document.getElementById('ripple').animate([
+        {transform:'scale(.36)',opacity:0},{opacity:.6},{transform:'scale(1.14)',opacity:0}
+      ],motion)
+      document.getElementById('svgMeatLayer').animate([
+        {transform:'none'},{transform:'translate(-7px,-2px)'},{transform:'translate(1px,3px)'},
+        {transform:'translate(6px,-1px)'},{transform:'none'}
+      ],motion)
+    }
     function renderHero() {
+      tipIndex=0
+      document.getElementById('stirTip').textContent=''
       const cfg = MEAT_CONFIG[state.meat];
       const fc = FLAVOR_CONFIG[state.flavor];
       document.getElementById('heroMeatTitle').textContent = cfg.name;
@@ -1720,6 +1752,8 @@
       state.servings = Math.max(1, Math.min(6, Number(v)));
       slider.value = state.servings;
       document.getElementById('servingsVal').textContent = state.servings;
+      document.getElementById('stirTip').textContent=''
+      tipIndex=0
       renderIngredients(true);
       renderSteps();
     };
@@ -1774,6 +1808,15 @@
       renderIngredients(false);
     });
 
+    document.getElementById('soupGuide').onclick=()=>{
+      const cards=document.querySelectorAll('#stepsContainer .step-card')
+      const steps=getSteps().map((s,i)=>({
+        id:s.id,title:s.title,node:cards[i].querySelector('.step-desc'),timer:cards[i].querySelector('.timer-widget')
+      }))
+      const start=steps.findIndex(s=>!state.doneSteps.has(s.id))
+      kitchen.follow('番茄汤 · '+state.servings+' 人份',steps,start,
+        i=>state.doneSteps.add(steps[i].id),renderSteps)
+    }
     renderAll(false);
   </script>
 </body>
