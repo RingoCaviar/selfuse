@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老乡鸡食谱 · MariaViVi</title>
+<link rel="icon" href="../../maria.svg">
+<link rel="preload" href="menu.js" as="script">
+<link rel="preload" href="app.js" as="script">
+<style>
+*{box-sizing:border-box}
+:root{color:#193d32;background:#fcfbf4;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--line:#d6ddd2;--leaf:#164c39}
+body{width:min(1080px,100% - 36px);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+header,header a,.row,.search,.options,footer{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+header{height:80px}
+header a,.entry{text-decoration:none;font-weight:650}
+header a{min-height:44px;gap:6px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:24px;min-height:44px;padding:6px 16px;font-weight:600}
+button:hover,.entry:hover,header a:hover{color:#98401b}
+button[aria-pressed=true],#random{background:var(--leaf);color:white;border-color:var(--leaf)}
+:focus-visible{outline:3px solid #c45420;outline-offset:3px}
+.hero{position:relative;background:#ffdb81;border-radius:24px;padding:34px 5%;isolation:isolate}
+.hero img{position:absolute;right:4%;bottom:3%;height:95%;width:31%;z-index:-1}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,54px);font-weight:750;line-height:1.32;overflow-wrap:anywhere}
+.hero p{margin:7px 0 20px;font-weight:550}
+#random:hover{background:#803d1c}
+.search{margin:24px 0 14px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;border:1px solid #9caea4;background:white;padding:12px 18px;border-radius:14px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--leaf);flex:none}
+label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+.options{flex-wrap:wrap;gap:6px}
+.options button{border:none;font-size:15px;padding:6px 14px}
+.row{margin:26px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--leaf)}
+h2{font-size:21px}
+#results{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
+.entry{padding:16px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.entry span:not(.dish){flex:1}
+.entry:after{content:"›";font-size:22px}
+small,footer,.note{font-size:14px;color:#52675b;font-weight:400}
+.entry small{display:block;margin-top:2px}
+footer{flex-wrap:wrap;margin:40px 0;padding-top:20px;border-top:1px solid var(--line)}
+article{max-width:770px;margin:auto}
+article .row{margin-top:4px}
+article h1{margin:24px 0 12px;font-size:clamp(31px,5vw,48px)}
+article h2{margin:32px 0 10px}
+article label{padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+label:has(:checked) span{text-decoration:line-through;color:#627067}
+ol{padding:0;list-style:none;counter-reset:step}
+li{position:relative;padding:12px 0 16px 48px;font-size:17px;line-height:1.9;counter-increment:step}
+li:before{content:counter(step);position:absolute;left:0;top:14px;background:#ffdb81;border-radius:50%;font-weight:700;text-align:center;width:32px;line-height:32px}
+.nutrition{display:flex;gap:10px 24px;flex-wrap:wrap}
+article aside{border-left:4px solid #e2a337;padding-left:14px;margin:16px 0 26px}
+[hidden]{display:none!important}
+@media(max-width:850px){#results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+header{height:68px;font-size:14px}
+.hero{padding:24px 18px}.hero img{right:1%;width:36%;height:66%}
+.hero p{font-size:14px;max-width:64%}
+.search input[type=search]{flex-basis:100%}
+.search{justify-content:space-between}
+.options{gap:3px}.options button{padding:4px 10px}
+#results{grid-template-columns:1fr}
+.entry{padding:12px 0}
+article .row{gap:4px}article button{padding:6px 12px}
+}
+.icon{width:1.22em;height:1.22em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;margin-right:8px}
+[aria-pressed=true] .heart{fill:currentColor}
+article h2 .icon{color:#955215}
+.dish{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;font:20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;background:#f4edda;border-radius:50%;filter:saturate(.8)}
+article h1 .dish{width:1.65em;height:1.65em;font-size:.8em;margin-right:12px;vertical-align:middle}
+.entry{font-weight:600;content-visibility:auto;contain-intrinsic-size:auto 82px}
+.entry:hover .dish{background:#ffebbb}
+.search{position:relative}
+.search>.icon{position:absolute;left:16px;top:16px;color:#52675b;pointer-events:none}
+.search input[type=search]{padding-left:44px}
+.sketch{position:absolute;right:34%;top:12%;height:76%;width:22%;color:#915913;opacity:.33;z-index:-1}
+@media(max-width:760px){.sketch{display:none}}
+@media(max-width:600px){.entry{contain-intrinsic-size:auto 74px}}
+@media(max-width:370px){.search{gap:5px}.search button{padding-inline:10px}.hero img{width:31%}}
+@media(max-width:480px){.options{display:grid;grid-template-columns:repeat(4,1fr)}.options button{padding-inline:0}}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 6 0 12 7 18 0 26 6 20 13Z"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path stroke-width="3" d="M8 8h.01M16 16h.01M12 12h.01"/></symbol>
+  <symbol id="basket" viewBox="0 0 24 24"><path d="M2 10h20l-3 10H5zM6 10l4-7m8 7-4-7M9 14v2m6-2v2"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v7q0 4-4 4H8q-4 0-4-4zM1 13h3m16 0h3M3 7h18M9 7V4h6v3"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18C0 4 15 7 21 3c0 14-7 20-15 15Zm-3 4 12-12"/></symbol>
+</svg>
+<header><a href="../../"><img src="../../maria.svg" width="39" height="39" alt="">返回首页</a><a href="../../#food">美食分类 ↗</a></header>
+<main>
+<section id="catalog">
+<div class="hero">
+<svg class="sketch" aria-hidden="true" viewBox="0 0 210 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(-14 55 110)">
+    <path d="M18 108h76q-6 32-38 32t-38-32Zm23 30-4 7h38l-4-7M26 108q8-20 24-11t36 11M53 103l55-44M66 105l50-32"/>
+    <path d="M30 87c-14-13 9-14 0-28m14 27c-9-8 7-14 1-20"/>
+  </g>
+  <g transform="rotate(24 160 35)"><path d="M140 36q5-37 41-8 12 14-41 8Zm16 1-3 15q6 5 14 0l-2-15M155 24h1m10 4h1"/></g>
+  <path d="M148 113q34 1 25 32-30-4-25-32Zm9 12 23 29M84 23v12m-6-6h12"/>
+</svg>
+<img src="../hen.svg" alt="">
+<h1>老乡鸡食谱</h1>
+<p id="intro">正在整理菜单…</p>
+<button id="random"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg><span>随机选一道</span></button>
+</div>
+<div class="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="query" placeholder="搜菜名或食材，如番茄" aria-label="搜索菜名或食材">
+<label><input type="checkbox" id="only">只看有步骤的</label>
+<button id="saved" aria-pressed="false"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg>我的收藏</button>
+</div>
+<div class="options" id="groups" role="group" aria-label="菜品分类"></div>
+<div class="row"><h2 id="heading">全部条目</h2><span id="total" aria-live="polite"></span></div>
+<div id="results"></div>
+<p id="empty" hidden>没有匹配的条目。<button id="reset">查看全部</button></p>
+</section>
+<article hidden></article>
+</main>
+<footer><span>据《老乡鸡菜品溯源报告》社区版整理 · 非官方</span><a href="https://github.com/Gar-b-age/CookLikeHOC/tree/4d8e06812f501b8369bb9f00804141462f22bf7c">CookLikeHOC 原始目录 ↗</a></footer>
+<script src="menu.js" onerror="document.querySelector('#intro').textContent='菜单加载失败，请刷新重试'"></script>
+<script src="app.js"></script>
+</html>

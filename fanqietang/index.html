@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>复刻海底捞：灵魂肉粒 + 浓厚番茄汤</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFEA;
+      --text: #1D1D1F;
+      --text-secondary: #5C5750;
+      --text-muted: #8E8880;
+      --accent: #C44536;
+      --accent-soft: #F9EAE8;
+      --gold: #C89F66;
+      --gold-soft: #FBF4E9;
+      --celery: #4A7C59;
+      --celery-soft: #ECF3EE;
+      --border: #ECE8E1;
+      --border-strong: #D6CFC5;
+      --shadow-sm: 0 2px 10px rgba(29, 29, 31, 0.03);
+      --shadow-md: 0 10px 28px rgba(29, 29, 31, 0.06);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input {
+      font-family: var(--font-sans);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile-First 容器：手机端满屏舒适留白，桌面端居中 480px 精致卡片 */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--bg);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        background-color: #EFECE6;
+        background-image: radial-gradient(rgba(29, 29, 31, 0.035) 1px, transparent 1px);
+        background-size: 24px 24px;
+        padding: 28px 16px 48px;
+      }
+      .app-shell {
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 24px 64px rgba(29, 29, 31, 0.08);
+        overflow: clip;
+      }
+    }
+
+    .px {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    /* 顶部极简导航条 */
+    .topbar {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .topbar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Hero 区域：单列紧凑视觉中心 */
+    .hero {
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(200, 159, 102, 0.3);
+      color: #8C6A3B;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    /* SVG 陶艺汤碗容器 */
+    .bowl-card {
+      width: 100%;
+      background: linear-gradient(160deg, #FFFFFF 0%, #F5F1EB 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 16px 28px;
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .bowl-caption {
+      position: absolute;
+      bottom: 11px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .bowl-caption strong {
+      color: var(--accent);
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(8px) scaleX(0.95); opacity: 0; }
+      35% { opacity: 0.55; }
+      75% { opacity: 0.25; }
+      100% { transform: translateY(-24px) scaleX(1.1); opacity: 0; }
+    }
+    .steam-path-1 { animation: steamRise 3.8s ease-in-out infinite; }
+    .steam-path-2 { animation: steamRise 4.2s ease-in-out infinite 1.1s; }
+    .steam-path-3 { animation: steamRise 3.5s ease-in-out infinite 2.0s; }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    .float-a { animation: floatSoft 3.6s ease-in-out infinite; }
+    .float-b { animation: floatSoft 4.1s ease-in-out infinite 0.9s; }
+
+    /* 核心数据条 */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border-right: 1px solid var(--border);
+    }
+    .metric-item:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* 通用区块 */
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 1. 横向滑动主食材胶囊栏（scroll-snap，隐藏滚动条） */
+    .meat-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 18px 8px;
+      scrollbar-width: none;
+    }
+    .meat-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .meat-pill {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+    }
+
+    .meat-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 29, 31, 0.16);
+    }
+
+    .meat-icon-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .meat-pill.active .meat-icon-dot {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .meat-pill-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .meat-pill-name {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .meat-pill-tag {
+      font-size: 10.5px;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    /* 猪肉子选项栏 */
+    .sub-option-bar {
+      margin: 8px 18px 0;
+      padding: 12px 14px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(200, 159, 102, 0.35);
+      border-radius: var(--radius-md);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #6B522F;
+    }
+
+    .sub-option-bar.visible {
+      display: flex;
+    }
+
+    .sub-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sub-pill {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(200, 159, 102, 0.5);
+      background: rgba(255, 255, 255, 0.65);
+      color: #6B522F;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    /* 2. 悬浮精简控制台 */
+    .control-bar-wrap {
+      padding: 0 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      margin-top: 18px;
+    }
+
+    .control-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .servings-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .servings-label strong {
+      color: var(--accent);
+      font-size: 14px;
+      margin-left: 2px;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active {
+      background: var(--bg-subtle);
+      transform: scale(0.95);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(196, 69, 54, 0.35);
+      cursor: pointer;
+    }
+
+    .control-row-bottom {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      flex: 1;
+      min-height: 36px;
+      padding: 4px 4px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(29, 29, 31, 0.08);
+    }
+
+    /* 3. 备菜清单 */
+    .prep-bar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prep-progress-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prep-progress-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .prep-progress-text strong {
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .btn-reset {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ing-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ing-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ing-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ing-card-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ing-list {
+      list-style: none;
+    }
+
+    .ing-item {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .ing-item:active {
+      background: var(--bg-subtle);
+    }
+
+    .ing-item.checked .ing-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .ing-item.checked .ing-amount {
+      opacity: 0.4;
+    }
+
+    .ing-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ing-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .ing-item.checked .ing-check {
+      background: var(--celery);
+      border-color: var(--celery);
+    }
+
+    .ing-name {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .ing-amount {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    @keyframes valPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); color: var(--gold); }
+      100% { transform: scale(1); }
+    }
+    .pop {
+      display: inline-block;
+      animation: valPop 0.28s ease;
+    }
+
+    /* 4. 分步烹饪引导 + 湿手友好大按钮倒计时器 */
+    .steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-card.done {
+      background: #F4F8F5;
+      border-color: rgba(74, 124, 89, 0.35);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-card.done .step-num {
+      background: var(--celery);
+      border-color: var(--celery);
+      color: #FFFFFF;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-phase-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-card.done .step-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .step-desc mark {
+      background: var(--gold-soft);
+      color: #7D5B2B;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* 大按钮倒计时器 */
+    .timer-widget {
+      margin-top: 14px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      padding-left: 6px;
+      min-width: 68px;
+    }
+
+    .timer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-btn {
+      min-height: 44px;
+      min-width: 84px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timer-btn.running {
+      background: var(--accent);
+    }
+
+    .timer-reset {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { border-color: var(--accent); background: var(--accent-soft); }
+      50% { border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 4px rgba(196, 69, 54, 0.14); }
+    }
+    .timer-widget.finished {
+      animation: timerPulse 1.1s ease-in-out infinite;
+    }
+
+    /* 5. 主厨秘籍与余汤吃法 */
+    .editorial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .editorial-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .tip-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .tip-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bonus-item {
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .bonus-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .bonus-item p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 18px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+  <link rel="icon" href="../maria.svg">
+  <link rel="stylesheet" href="../home.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部极简导航 -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <a class="mv-home" href="../"><img src="../maria.svg" width="34" height="34" alt="">← 返回首页</a>
+      </div>
+      <span style="color:var(--text)">HOME HOTPOT</span>
+    </header>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+      <div class="hero-eyebrow">复刻经典 · 居家暖胃特辑</div>
+      <h1 class="hero-title">
+        灵魂<span id="heroMeatTitle" class="accent">牛肉粒</span> + 浓厚番茄汤
+      </h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        熟透沙瓤番茄慢熬出挂勺红汤，搭配焦香微甜的五香肉粒、脆爽芹菜丁与熟白芝麻。单手滑选 5 种主食材，全站克重实时换算。
+      </p>
+
+      <!-- 自定义 SVG 陶艺汤碗插画 -->
+      <div class="bowl-card">
+        <svg id="bowlSvg" viewBox="0 0 320 225" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="日式陶艺番茄汤碗插画">
+          <defs>
+            <linearGradient id="tomatoSoup" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D95344" />
+              <stop offset="55%" stop-color="#C44536" />
+              <stop offset="100%" stop-color="#9E3125" />
+            </linearGradient>
+            <linearGradient id="ceramicBowl" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F7F3EE" />
+              <stop offset="65%" stop-color="#E7E0D7" />
+              <stop offset="100%" stop-color="#D5CCC0" />
+            </linearGradient>
+            <radialGradient id="soupHighlight" cx="46%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#F08A7B" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#C44536" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- 热气飘动动画 -->
+          <g fill="none" stroke="#C44536" stroke-opacity="0.28" stroke-width="3.2" stroke-linecap="round">
+            <path class="steam-path-1" d="M122 76 C112 58, 132 44, 120 22" />
+            <path class="steam-path-2" d="M160 68 C172 48, 148 32, 162 12" />
+            <path class="steam-path-3" d="M198 76 C188 58, 208 44, 196 24" />
+          </g>
+
+          <ellipse cx="160" cy="208" rx="88" ry="9" fill="#1D1D1F" fill-opacity="0.06" />
+
+          <!-- 木勺 -->
+          <g transform="rotate(24 224 92)">
+            <rect x="216" y="44" width="12" height="84" rx="6" fill="#C89F66" />
+            <rect x="219" y="48" width="3.5" height="60" rx="2" fill="#E3C393" opacity="0.6" />
+          </g>
+
+          <path d="M122 190 C122 204, 198 204, 198 190 L190 178 L130 178 Z" fill="#C7BEB2" />
+          <path d="M44 108 C44 176, 92 194, 160 194 C228 194, 276 176, 276 108 Z" fill="url(#ceramicBowl)" stroke="#D5CCC0" stroke-width="1.5" />
+          <path d="M54 128 C90 144, 230 144, 266 128" fill="none" stroke="#9E9487" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" />
+
+          <ellipse cx="160" cy="108" rx="116" ry="34" fill="#FCFBF9" stroke="#DBD3C8" stroke-width="1.8" />
+          <ellipse cx="160" cy="109" rx="104" ry="27" fill="url(#tomatoSoup)" />
+          <ellipse cx="160" cy="109" rx="104" ry="27" fill="url(#soupHighlight)" />
+
+          <ellipse cx="122" cy="101" rx="22" ry="4" fill="#FFFFFF" fill-opacity="0.16" />
+          <ellipse cx="198" cy="116" rx="16" ry="3" fill="#FFFFFF" fill-opacity="0.12" />
+
+          <g id="svgMeatLayer"></g>
+
+          <g fill="#4A7C59" stroke="#31543C" stroke-width="0.6">
+            <rect class="float-a" x="152" y="94" width="7" height="7" rx="1.5" transform="rotate(18 155 97)" />
+            <rect class="float-b" x="184" y="112" width="6.5" height="6.5" rx="1.5" transform="rotate(-14 187 115)" />
+            <rect class="float-a" x="112" y="114" width="6.5" height="6.5" rx="1.5" transform="rotate(32 115 117)" />
+            <rect class="float-b" x="144" y="121" width="7" height="5.5" rx="1.5" transform="rotate(-22 147 124)" />
+          </g>
+
+          <g fill="#F8EED8">
+            <ellipse cx="138" cy="102" rx="2" ry="1" transform="rotate(20 138 102)" />
+            <ellipse cx="176" cy="114" rx="2" ry="1" transform="rotate(-28 176 114)" />
+            <ellipse cx="164" cy="106" rx="1.8" ry="0.9" transform="rotate(12 164 106)" />
+            <ellipse cx="126" cy="118" rx="1.9" ry="0.9" transform="rotate(42 126 118)" />
+            <ellipse cx="196" cy="104" rx="1.8" ry="0.9" transform="rotate(-18 196 104)" />
+          </g>
+        </svg>
+        <div class="bowl-caption">SELECTED · <strong id="bowlCaptionText">BEEF CUBES</strong></div>
+      </div>
+
+      <!-- 核心指标栏 -->
+      <div class="hero-metrics">
+        <div class="metric-item">
+          <span class="metric-label">预计耗时</span>
+          <span class="metric-value tabular" id="metricTime">35 分钟</span>
+          <span class="metric-sub" id="metricTimeNote">含腌制</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">每份热量</span>
+          <span class="metric-value tabular" id="metricCal">~390 kcal</span>
+          <span class="metric-sub">动态估算</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">酸甜指数</span>
+          <span class="metric-value" id="metricFlavor">平衡 4.5</span>
+          <span class="metric-sub" id="metricFlavorNote">标准比</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 主食材横向滑动胶囊栏 -->
+    <section class="section">
+      <div class="section-header px">
+        <div>
+          <div class="section-kicker">01 / Protein</div>
+          <h2 class="section-title">主食材切换</h2>
+        </div>
+        <span class="section-desc">左右滑动单手选肉</span>
+      </div>
+
+      <div class="meat-scroll" id="meatScroll"></div>
+
+      <div class="sub-option-bar" id="porkSubBar">
+        <span id="porkSubTip">猪梅花肉含少量肥筋，炒制后油润香软，最接近原版口感。</span>
+        <div class="sub-pills">
+          <button type="button" class="sub-pill active" data-sub="collar">猪梅花肉</button>
+          <button type="button" class="sub-pill" data-sub="tenderloin">猪里脊（低脂）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 悬浮精简控制台 -->
+    <div class="control-bar-wrap">
+      <div class="control-bar">
+        <div class="control-row-top">
+          <span class="servings-label tabular">份量 <strong id="servingsVal">2</strong> 人份</span>
+          <div class="slider-wrap">
+            <button type="button" class="step-btn" id="btnMinus" aria-label="减少人数">−</button>
+            <input type="range" id="servingsSlider" min="1" max="6" step="1" value="2" />
+            <button type="button" class="step-btn" id="btnPlus" aria-label="增加人数">+</button>
+          </div>
+        </div>
+        <div class="control-row-bottom">
+          <div class="segmented" id="flavorSeg">
+            <button type="button" class="seg-btn active" data-flavor="balanced">平衡</button>
+            <button type="button" class="seg-btn" data-flavor="sweet">偏甜</button>
+            <button type="button" class="seg-btn" data-flavor="sour">偏酸</button>
+          </div>
+          <div class="segmented" id="methodSeg">
+            <button type="button" class="seg-btn active" data-method="pan">平底锅</button>
+            <button type="button" class="seg-btn" data-method="airfryer">炸锅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 备菜清单 -->
+    <section class="section px">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 / Ingredients</div>
+          <h2 class="section-title">交互式备菜清单</h2>
+        </div>
+      </div>
+
+      <div class="prep-bar-card">
+        <div class="prep-progress-col">
+          <div class="prep-progress-text tabular">已备齐 <strong id="prepDone">0</strong> / <span id="prepTotal">0</span> 项</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="prepBar"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-reset" id="resetPrepBtn">重置清单</button>
+      </div>
+
+      <div class="ing-stack">
+        <div class="ing-card">
+          <div class="ing-card-head">
+            <h3 class="ing-card-title">灵魂肉粒与腌料</h3>
+            <span class="ing-card-count" id="countMeat">0 项</span>
+          </div>
+          <ul class="ing-list" id="listMeat"></ul>
+        </div>
+
+        <div class="ing-card">
+          <div class="ing-card-head">
+            <h3 class="ing-card-title">浓厚番茄汤底</h3>
+            <span class="ing-card-count" id="countSoup">0 项</span>
+          </div>
+          <ul class="ing-list" id="listSoup"></ul>
+        </div>
+
+        <div class="ing-card">
+          <div class="ing-card-head">
+            <h3 class="ing-card-title">灵魂搭配小料</h3>
+            <span class="ing-card-count" id="countGarnish">0 项</span>
+          </div>
+          <ul class="ing-list" id="listGarnish"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 分步烹饪引导 -->
+    <section class="section px">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">03 / Cooking Steps</div>
+          <h2 class="section-title">分步烹饪引导</h2>
+        </div>
+        <span class="section-desc tabular">已完成 <strong id="stepDoneNum" style="color: var(--celery);">0</strong> / <span id="stepTotalNum">6</span></span>
+      </div>
+
+      <div class="steps-timeline" id="stepsContainer"></div>
+    </section>
+
+    <!-- 5. 主厨秘籍与余汤吃法 -->
+    <section class="section px">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">04 / Chef's Notes</div>
+          <h2 class="section-title">秘籍与余汤吃法</h2>
+        </div>
+      </div>
+
+      <div class="editorial-card">
+        <h3>关键去腥与提鲜技巧</h3>
+        <ul class="tip-list" id="chefTipsList"></ul>
+      </div>
+
+      <div class="editorial-card">
+        <h3>剩余番茄汤底进阶涮煮</h3>
+        <div class="bonus-grid">
+          <div class="bonus-item">
+            <strong>响铃卷 / 肥牛</strong>
+            <p>汤沸涮 10 秒，裹满酸甜红汤。</p>
+          </div>
+          <div class="bonus-item">
+            <strong>番茄浓汤面</strong>
+            <p>下入拉面卧溏心蛋，顶配夜宵。</p>
+          </div>
+          <div class="bonus-item">
+            <strong>肉粒番茄泡饭</strong>
+            <p>剩米饭小火焖 2 分钟，加两勺肉粒。</p>
+          </div>
+          <div class="bonus-item">
+            <strong>酸汤水饺</strong>
+            <p>煮熟水饺直接舀入热汤，门店同款。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      复刻海底捞：灵魂肉粒 + 浓厚番茄汤 · 愿每一餐都热气腾腾
+    </footer>
+  </div>
+
+  <script>
+    const MEAT_CONFIG = {
+      beef: {
+        id: 'beef',
+        name: '牛肉粒',
+        shortTag: '经典焦香',
+        enCaption: 'BEEF CUBES',
+        kcalPerServing: 390,
+        totalTime: '35 分钟',
+        timeNote: '含腌制20分',
+        heroDesc: '牛里脊或牛霖逆纹切丁，沿用微甜五香卤制工艺，搭配熬成沙状的浓厚番茄红汤与脆爽芹菜丁，1:1 复刻门店经典。',
+        marinateSec: 1200,
+        panSec: 180,
+        airSec: 480,
+        airTemp: '180℃',
+        svgType: 'cubes',
+        svgColors: { body: '#6E3B28', stroke: '#4A2417', hi: '#9C5C42' },
+        iconSvg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="4" fill="#6E3B28"/></svg>`,
+        marinadeItems: [
+          { id: 'm-main', name: '牛里脊 / 牛霖（逆纹切1cm丁）', base: 300, unit: 'g', round10: true },
+          { id: 'm-soy', name: '生抽', base: 2, unit: '大勺' },
+          { id: 'm-dark', name: '老抽（上色）', base: 1, unit: '小勺' },
+          { id: 'm-oyster', name: '蚝油', base: 1, unit: '大勺' },
+          { id: 'm-sugar', name: '白糖（腌肉提鲜）', base: 1, unit: '大勺' },
+          { id: 'm-five', name: '五香粉 / 十三香', base: 0.5, unit: '小勺' },
+          { id: 'm-wine', name: '料酒', base: 1, unit: '大勺' },
+          { id: 'm-starch', name: '玉米淀粉', base: 1, unit: '小勺' },
+          { id: 'm-oil', name: '食用油（锁水）', base: 1, unit: '大勺' },
+          { id: 'm-sesame', name: '熟白芝麻', base: 1, unit: '把' }
+        ],
+        tipExtra: '牛肉粒务必<strong>逆纹切丁</strong>，滑炒时中大火快炒，变色微焦即出锅，避免过久变柴。'
+      },
+      pork: {
+        id: 'pork',
+        name: '猪肉粒',
+        shortTag: '油润嫩滑',
+        enCaption: 'PORK CUBES',
+        kcalPerServing: 375,
+        totalTime: '35 分钟',
+        timeNote: '含腌制20分',
+        heroDesc: '以猪梅花肉或猪里脊替代牛肉，多加少许五香粉增香。炒制后油润香软，吸收酸甜番茄汤后极具满足感。',
+        marinateSec: 1200,
+        panSec: 180,
+        airSec: 480,
+        airTemp: '180℃',
+        svgType: 'cubes',
+        svgColors: { body: '#9B562B', stroke: '#6E3818', hi: '#CE8A58' },
+        iconSvg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="4" fill="#9B562B"/></svg>`,
+        marinadeItems: [
+          { id: 'm-main', nameDynamicPork: true, base: 300, unit: 'g', round10: true },
+          { id: 'm-soy', name: '生抽', base: 2, unit: '大勺' },
+          { id: 'm-dark', name: '老抽（上色）', base: 1, unit: '小勺' },
+          { id: 'm-oyster', name: '蚝油', base: 1, unit: '大勺' },
+          { id: 'm-sugar', name: '白糖（腌肉提鲜）', base: 1, unit: '大勺' },
+          { id: 'm-five', name: '五香粉 / 十三香（加量）', base: 1, unit: '小勺' },
+          { id: 'm-wine', name: '料酒', base: 1, unit: '大勺' },
+          { id: 'm-starch', name: '玉米淀粉', base: 1, unit: '小勺' },
+          { id: 'm-oil', name: '食用油（锁水）', base: 1, unit: '大勺' },
+          { id: 'm-sesame', name: '熟白芝麻', base: 1, unit: '把' }
+        ],
+        tipExtra: '猪肉本身风味较清淡，腌制时<strong>多加半小勺五香粉</strong>；选猪里脊建议多淋半勺食用油防止偏干。'
+      },
+      chicken: {
+        id: 'chicken',
+        name: '鸡腿肉',
+        shortTag: '外焦里嫩',
+        enCaption: 'CHICKEN THIGH',
+        kcalPerServing: 340,
+        totalTime: '32 分钟',
+        timeNote: '含腌制15分',
+        heroDesc: '去骨带皮鸡腿肉切小丁，煎至鸡皮微焦金黄，内部依然鲜嫩多汁，泡在番茄汤中越嚼越香。',
+        marinateSec: 900,
+        panSec: 240,
+        airSec: 600,
+        airTemp: '190℃',
+        svgType: 'cubes',
+        svgColors: { body: '#C68A4A', stroke: '#8F5B27', hi: '#E6B982' },
+        iconSvg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" fill="#C68A4A"/></svg>`,
+        marinadeItems: [
+          { id: 'm-main', name: '去骨鸡腿肉（切1.5cm丁）', base: 320, unit: 'g', round10: true },
+          { id: 'm-soy', name: '生抽', base: 2, unit: '大勺' },
+          { id: 'm-dark', name: '老抽（上色）', base: 0.5, unit: '小勺' },
+          { id: 'm-oyster', name: '蚝油', base: 1, unit: '大勺' },
+          { id: 'm-sugar', name: '白糖', base: 1, unit: '大勺' },
+          { id: 'm-five', name: '五香粉 / 黑胡椒碎', base: 0.5, unit: '小勺' },
+          { id: 'm-wine', name: '料酒', base: 1, unit: '大勺' },
+          { id: 'm-starch', name: '玉米淀粉', base: 1, unit: '小勺' },
+          { id: 'm-oil', name: '食用油', base: 0.5, unit: '大勺' },
+          { id: 'm-sesame', name: '熟白芝麻', base: 1, unit: '把' }
+        ],
+        tipExtra: '切勿用鸡胸肉替代，<strong>去骨鸡腿肉</strong>自带油脂，煎炒或空气炸锅 190℃ 烤出来依然外焦里嫩。'
+      },
+      spam: {
+        id: 'spam',
+        name: '午餐肉丁',
+        shortTag: '免腌制快手',
+        enCaption: 'LUNCHEON MEAT',
+        kcalPerServing: 430,
+        totalTime: '20 分钟',
+        timeNote: '免腌制快手',
+        heroDesc: '懒人福音版！省去一切腌制步骤，切丁煎至四面焦黄起脆，浓郁肉脂香气瞬间在滚烫的番茄汤中释放。',
+        marinateSec: 0,
+        panSec: 180,
+        airSec: 480,
+        airTemp: '190℃',
+        svgType: 'cubes',
+        svgColors: { body: '#C86D5E', stroke: '#924438', hi: '#E69B8E' },
+        iconSvg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="10" rx="2.5" fill="#C86D5E"/></svg>`,
+        marinadeItems: [
+          { id: 'm-main', name: '午餐肉 / 火腿（切1cm丁）', base: 250, unit: 'g', round10: true },
+          { id: 'm-oil', name: '食用油（少许防粘）', base: 0.5, unit: '大勺' },
+          { id: 'm-sesame', name: '熟白芝麻', base: 1, unit: '把' }
+        ],
+        tipExtra: '午餐肉自带咸度，<strong>无需腌制</strong>，直接煎至四面焦黄，并适当减少汤底盐量。'
+      },
+      shrimp: {
+        id: 'shrimp',
+        name: '鲜虾仁',
+        shortTag: '鲜甜Q弹',
+        enCaption: 'FRESH SHRIMP',
+        kcalPerServing: 270,
+        totalTime: '25 分钟',
+        timeNote: '含腌制10分',
+        heroDesc: '新鲜大虾仁去虾线切大粒，简单去腥后快炒至卷曲变红。鲜甜海味融入酸甜番茄汤，层次感瞬间拉满。',
+        marinateSec: 600,
+        panSec: 120,
+        airSec: 360,
+        airTemp: '180℃',
+        svgType: 'shrimp',
+        svgColors: { body: '#E58A65', stroke: '#B85A37', hi: '#F5C1A9' },
+        iconSvg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17 8C15 5 9 6 7 11C6 15 9 18 14 18" stroke="#E58A65" stroke-width="4" stroke-linecap="round"/></svg>`,
+        marinadeItems: [
+          { id: 'm-main', name: '鲜虾仁（去虾线切大粒）', base: 280, unit: 'g', round10: true },
+          { id: 'm-wine', name: '料酒（去腥）', base: 1, unit: '大勺' },
+          { id: 'm-pepper', name: '白胡椒粉', base: 0.5, unit: '小勺' },
+          { id: 'm-salt', name: '食盐（底味）', base: 0.3, unit: '小勺' },
+          { id: 'm-starch', name: '玉米淀粉', base: 0.5, unit: '小勺' },
+          { id: 'm-oil', name: '食用油', base: 1, unit: '大勺' }
+        ],
+        tipExtra: '虾仁只需<strong>料酒+白胡椒粉</strong>简单腌制，不要放老抽和五香粉，滑炒变红即刻出锅。'
+      }
+    };
+
+    const SOUP_BASE = [
+      { id: 's-tomato', name: '熟透沙瓤大番茄', base: 4.5, unit: '个', extraBase: 800, extraUnit: 'g' },
+      { id: 's-onion', name: '洋葱（切细末）', base: 0.5, unit: '个' },
+      { id: 's-scallion', name: '大葱段', base: 2, unit: '段' },
+      { id: 's-ginger', name: '生姜片', base: 3, unit: '片' },
+      { id: 's-garlic', name: '大蒜瓣', base: 3, unit: '瓣' },
+      { id: 's-paste', name: '新疆番茄酱', base: 3.5, unit: '大勺', flavorKey: 'paste' },
+      { id: 's-butter', name: '黄油（增香核心）', base: 15, unit: 'g', round5: true },
+      { id: 's-sugar', name: '白糖', base: 1.5, unit: '大勺', flavorKey: 'sugar' },
+      { id: 's-salt', name: '食盐', base: 1, unit: '小勺' },
+      { id: 's-umami', name: '鸡精 / 松茸鲜', base: 1, unit: '小勺' },
+      { id: 's-pepper', name: '白胡椒粉', base: 0.5, unit: '小勺' },
+      { id: 's-water', name: '开水或高汤', base: 1000, unit: 'ml', round10: true }
+    ];
+
+    const GARNISH_BASE = [
+      { id: 'g-celery', name: '芹菜粒（脆爽解腻）', base: 40, unit: 'g', round5: true },
+      { id: 'g-cilantro', name: '香菜末 + 葱花', base: 1, unit: '小碗' },
+      { id: 'g-zhacai', name: '榨菜碎（可选）', base: 15, unit: 'g', round5: true }
+    ];
+
+    const FLAVOR_CONFIG = {
+      balanced: { paste: 1, sugar: 1, index: '平衡 4.5', note: '标准比' },
+      sweet: { paste: 1.15, sugar: 1.45, index: '浓郁 4.8', note: '偏甜回甘' },
+      sour: { paste: 1.35, sugar: 0.6, index: '酸爽 4.2', note: '清爽解腻' }
+    };
+
+    const state = {
+      meat: 'beef',
+      porkSub: 'collar',
+      servings: 2,
+      flavor: 'balanced',
+      method: 'pan',
+      checked: new Set(),
+      doneSteps: new Set()
+    };
+
+    const timers = {};
+
+    function formatNum(val, item = {}) {
+      if (item.round10) return Math.round(val / 10) * 10;
+      if (item.round5) return Math.max(5, Math.round(val / 5) * 5);
+      const r = Math.round(val * 10) / 10;
+      return Number.isInteger(r) ? r : r.toFixed(1);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderBowlSvgMeat() {
+      const cfg = MEAT_CONFIG[state.meat];
+      const layer = document.getElementById('svgMeatLayer');
+      const { body, stroke, hi } = cfg.svgColors;
+
+      if (cfg.svgType === 'shrimp') {
+        layer.innerHTML = `
+          <g class="float-a">
+            <path d="M126 104 C126 94, 146 92, 150 104 C152 110, 144 116, 136 113" fill="none" stroke="${body}" stroke-width="9" stroke-linecap="round" />
+            <path d="M130 101 C133 96, 142 96, 145 101" fill="none" stroke="${hi}" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <g class="float-b">
+            <path d="M168 112 C172 102, 192 100, 196 111 C198 118, 188 123, 180 120" fill="none" stroke="${body}" stroke-width="8.5" stroke-linecap="round" />
+            <path d="M172 109 C176 104, 186 104, 190 109" fill="none" stroke="${hi}" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+          <g class="float-a">
+            <path d="M104 114 C106 106, 120 105, 123 113" fill="none" stroke="${body}" stroke-width="7.5" stroke-linecap="round" />
+          </g>
+        `;
+      } else {
+        layer.innerHTML = `
+          <g class="float-b">
+            <rect x="132" y="94" width="22" height="17" rx="4.5" transform="rotate(-12 143 102)" fill="${body}" stroke="${stroke}" stroke-width="1" />
+            <rect x="136" y="97" width="9" height="4" rx="2" transform="rotate(-12 143 102)" fill="${hi}" opacity="0.7" />
+          </g>
+          <g class="float-a">
+            <rect x="166" y="106" width="21" height="16" rx="4.5" transform="rotate(14 176 114)" fill="${body}" stroke="${stroke}" stroke-width="1" />
+            <rect x="170" y="109" width="8" height="3.5" rx="1.8" transform="rotate(14 176 114)" fill="${hi}" opacity="0.7" />
+          </g>
+          <g class="float-b">
+            <rect x="118" y="114" width="18" height="14" rx="4" transform="rotate(8 127 121)" fill="${body}" stroke="${stroke}" stroke-width="0.9" />
+          </g>
+          <g class="float-a">
+            <rect x="194" y="100" width="17" height="13" rx="3.5" transform="rotate(-16 202 106)" fill="${body}" stroke="${stroke}" stroke-width="0.9" />
+          </g>
+        `;
+      }
+      document.getElementById('bowlCaptionText').textContent = cfg.enCaption;
+    }
+
+    function renderMeatTabs() {
+      const scroll = document.getElementById('meatScroll');
+      scroll.innerHTML = Object.values(MEAT_CONFIG).map(m => `
+        <button type="button" class="meat-pill ${state.meat === m.id ? 'active' : ''}" data-meat="${m.id}">
+          <span class="meat-icon-dot">${m.iconSvg}</span>
+          <span class="meat-pill-text">
+            <span class="meat-pill-name">${m.name}</span>
+            <span class="meat-pill-tag">${m.shortTag}</span>
+          </span>
+        </button>
+      `).join('');
+
+      scroll.querySelectorAll('.meat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.meat = btn.dataset.meat;
+          clearCookTimers();
+          renderAll(true);
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
+
+      const subBar = document.getElementById('porkSubBar');
+      subBar.classList.toggle('visible', state.meat === 'pork');
+      subBar.querySelectorAll('.sub-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.sub === state.porkSub);
+      });
+      document.getElementById('porkSubTip').textContent = state.porkSub === 'collar'
+        ? '猪梅花肉含少量肥筋，炒制后油润香软，最接近原版牛肉粒口感。'
+        : '猪里脊脂肪更低、口感紧实嫩滑，腌制时建议多淋半勺食用油锁水。';
+    }
+
+    function renderHero() {
+      const cfg = MEAT_CONFIG[state.meat];
+      const fc = FLAVOR_CONFIG[state.flavor];
+      document.getElementById('heroMeatTitle').textContent = cfg.name;
+      document.getElementById('heroSubtitle').textContent = cfg.heroDesc;
+      document.getElementById('metricTime').textContent = cfg.totalTime;
+      document.getElementById('metricTimeNote').textContent = cfg.timeNote;
+      document.getElementById('metricCal').textContent = `~${cfg.kcalPerServing} kcal`;
+      document.getElementById('metricFlavor').textContent = fc.index;
+      document.getElementById('metricFlavorNote').textContent = fc.note;
+      renderBowlSvgMeat();
+    }
+
+    function renderIngredients(popAnim = false) {
+      const cfg = MEAT_CONFIG[state.meat];
+      const fc = FLAVOR_CONFIG[state.flavor];
+      const ratio = state.servings / 2;
+
+      const buildList = (elId, countId, items) => {
+        const ul = document.getElementById(elId);
+        document.getElementById(countId).textContent = `${items.length} 项`;
+        ul.innerHTML = items.map(item => {
+          let amt = item.base * ratio;
+          if (item.flavorKey === 'paste') amt *= fc.paste;
+          if (item.flavorKey === 'sugar') amt *= fc.sugar;
+
+          let name = item.name;
+          if (item.nameDynamicPork) {
+            name = state.porkSub === 'collar' ? '猪梅花肉（切1cm小丁）' : '猪里脊（切1cm小丁）';
+          }
+
+          let amountStr = `${formatNum(amt, item)} ${item.unit}`;
+          if (item.extraBase) {
+            amountStr += ` (${Math.round((item.extraBase * ratio) / 10) * 10}${item.extraUnit})`;
+          }
+
+          const checked = state.checked.has(item.id);
+          return `
+            <li class="ing-item ${checked ? 'checked' : ''}" data-id="${item.id}">
+              <div class="ing-left">
+                <span class="ing-check">
+                  ${checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg>' : ''}
+                </span>
+                <span class="ing-name">${name}</span>
+              </div>
+              <span class="ing-amount tabular ${popAnim ? 'pop' : ''}">${amountStr}</span>
+            </li>
+          `;
+        }).join('');
+
+        ul.querySelectorAll('.ing-item').forEach(li => {
+          li.addEventListener('click', () => {
+            const id = li.dataset.id;
+            if (state.checked.has(id)) state.checked.delete(id);
+            else state.checked.add(id);
+            renderIngredients(false);
+          });
+        });
+      };
+
+      buildList('listMeat', 'countMeat', cfg.marinadeItems);
+      buildList('listSoup', 'countSoup', SOUP_BASE);
+      buildList('listGarnish', 'countGarnish', GARNISH_BASE);
+
+      const allIds = [...cfg.marinadeItems, ...SOUP_BASE, ...GARNISH_BASE].map(i => i.id);
+      const total = allIds.length;
+      const done = allIds.filter(id => state.checked.has(id)).length;
+      document.getElementById('prepDone').textContent = done;
+      document.getElementById('prepTotal').textContent = total;
+      document.getElementById('prepBar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function getSteps() {
+      const cfg = MEAT_CONFIG[state.meat];
+      const fc = FLAVOR_CONFIG[state.flavor];
+      const ratio = state.servings / 2;
+      const pasteAmt = formatNum(3.5 * ratio * fc.paste);
+      const sugarAmt = formatNum(1.5 * ratio * fc.sugar);
+      const waterAmt = Math.round((1000 * ratio) / 10) * 10;
+
+      const step1 = state.meat === 'spam'
+        ? {
+            id: 'step-prep',
+            phase: 'Stage 01 · 免腌制',
+            title: '午餐肉切丁备好',
+            desc: '午餐肉自带咸香，<mark>无需腌制</mark>，直接切成 1cm 小丁即可下锅煎脆。'
+          }
+        : state.meat === 'shrimp'
+        ? {
+            id: 'step-prep',
+            phase: 'Stage 01 · 去腥腌制',
+            title: '鲜虾仁去虾线腌制',
+            desc: '挑净虾线切大粒，加料酒、白胡椒、少许盐与淀粉抓匀，淋油静置 <mark>10 分钟</mark>。',
+            sec: cfg.marinateSec
+          }
+        : {
+            id: 'step-prep',
+            phase: 'Stage 01 · 五香腌制',
+            title: `${cfg.name}五香腌制锁水`,
+            desc: `${state.meat === 'beef' ? '逆纹切 1cm 小丁' : '切均匀小丁'}，加腌料抓匀并淋油锁水，静置 <mark>${cfg.marinateSec / 60} 分钟</mark>。`,
+            sec: cfg.marinateSec
+          };
+
+      const step2 = state.method === 'pan'
+        ? {
+            id: 'step-cook',
+            phase: 'Stage 01 · 平底锅滑炒',
+            title: `中火滑炒${cfg.name}`,
+            desc: `少许底油，中火快炒至变色微焦（约 <mark>${cfg.panSec / 60} 分钟</mark>），盛出前撒熟白芝麻。`,
+            sec: cfg.panSec
+          }
+        : {
+            id: 'step-cook',
+            phase: 'Stage 01 · 空气炸锅',
+            title: `干香烤制${cfg.name}`,
+            desc: `烤篮垫锡纸平铺，<mark>${cfg.airTemp} 烤 ${cfg.airSec / 60} 分钟</mark>，中途翻面一次，出锅前撒熟白芝麻。`,
+            sec: cfg.airSec
+          };
+
+      return [
+        step1,
+        step2,
+        {
+          id: 'step-peel',
+          phase: 'Stage 02 · 番茄汤底',
+          title: '番茄划十字烫皮',
+          desc: '番茄划十字花刀，开水烫 <mark>30 秒</mark> 去皮。一半切碎丁，一半打成泥让汤底更浓稠。',
+          sec: 30
+        },
+        {
+          id: 'step-stir',
+          phase: 'Stage 02 · 番茄汤底',
+          title: '黄油爆香炒出番茄沙',
+          desc: '黄油融化下洋葱末与葱姜蒜炒香，倒入番茄丁与泥，加盐加速出汁，中小火熬成泥状。'
+        },
+        {
+          id: 'step-boil',
+          phase: 'Stage 02 · 番茄汤底',
+          title: '调味融合熬煮浓汤',
+          desc: `加入 <mark>${pasteAmt} 大勺番茄酱</mark>、<mark>${sugarAmt} 大勺白糖</mark>与白胡椒粉，冲入 <mark>${waterAmt}ml 开水/高汤</mark>，煮沸后转中小火熬 <mark>10 分钟</mark>。`,
+          sec: 600
+        },
+        {
+          id: 'step-serve',
+          phase: 'Stage 03 · 灵魂组装',
+          title: '碗底打料 · 滚烫冲汤',
+          desc: `碗底铺 <mark>2 勺${cfg.name}</mark> + <mark>1 勺芹菜粒</mark> + 香菜葱花，直接舀入滚烫番茄汤冲开搅拌即可享用。`
+        }
+      ];
+    }
+
+    function renderSteps() {
+      const steps = getSteps();
+      const container = document.getElementById('stepsContainer');
+      document.getElementById('stepTotalNum').textContent = steps.length;
+      document.getElementById('stepDoneNum').textContent = steps.filter(s => state.doneSteps.has(s.id)).length;
+
+      container.innerHTML = steps.map((s, idx) => {
+        const done = state.doneSteps.has(s.id);
+        const timerHtml = s.sec ? `
+          <div class="timer-widget ${timers[s.id]?.finished ? 'finished' : ''}" id="tw-${s.id}" onclick="event.stopPropagation()">
+            <span class="timer-time tabular" id="tt-${s.id}">${formatTime(timers[s.id]?.rem ?? s.sec)}</span>
+            <div class="timer-actions">
+              <button type="button" class="timer-btn ${timers[s.id]?.running ? 'running' : ''}" id="tb-${s.id}" onclick="toggleTimer('${s.id}', ${s.sec})">
+                ${timers[s.id]?.running ? '暂停' : '开始'}
+              </button>
+              <button type="button" class="timer-reset" onclick="resetTimer('${s.id}', ${s.sec})" aria-label="重置计时">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5.5 9A7 7 0 0118.5 8M18.5 15a7 7 0 01-13 1"/></svg>
+              </button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article class="step-card ${done ? 'done' : ''}" onclick="toggleStep('${s.id}')">
+            <div class="step-top">
+              <div class="step-num">${done ? '✓' : idx + 1}</div>
+              <div class="step-body">
+                <div class="step-phase-tag">${s.phase}</div>
+                <h3 class="step-title">${s.title}</h3>
+                <p class="step-desc">${s.desc}</p>
+              </div>
+            </div>
+            ${timerHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderChefTips() {
+      const cfg = MEAT_CONFIG[state.meat];
+      document.getElementById('chefTipsList').innerHTML = `
+        <li>${cfg.tipExtra}</li>
+        <li><strong>新疆番茄酱 + 黄油 + 白糖</strong>是还原门店复合风味的核心铁三角，切勿省略。</li>
+        <li>番茄<strong>一半切碎丁、一半打成泥</strong>，既保留果肉感又让汤底浓稠挂勺。</li>
+        <li>碗底的<strong>脆爽芹菜粒与香菜末</strong>是解腻提亮整碗热汤的灵魂。</li>
+      `;
+    }
+
+    window.toggleStep = function(id) {
+      if (state.doneSteps.has(id)) state.doneSteps.delete(id);
+      else state.doneSteps.add(id);
+      renderSteps();
+    };
+
+    function clearCookTimers() {
+      ['step-prep', 'step-cook'].forEach(k => {
+        if (timers[k]?.iv) clearInterval(timers[k].iv);
+        delete timers[k];
+      });
+    }
+
+    window.toggleTimer = function(id, defaultSec) {
+      if (!timers[id]) timers[id] = { rem: defaultSec, running: false, finished: false, iv: null };
+      const t = timers[id];
+      const w = document.getElementById(`tw-${id}`);
+      const d = document.getElementById(`tt-${id}`);
+      const b = document.getElementById(`tb-${id}`);
+
+      if (t.running) {
+        clearInterval(t.iv);
+        t.running = false;
+        if (b) { b.textContent = '继续'; b.classList.remove('running'); }
+      } else {
+        if (t.rem <= 0) t.rem = defaultSec;
+        t.finished = false;
+        t.running = true;
+        w?.classList.remove('finished');
+        if (b) { b.textContent = '暂停'; b.classList.add('running'); }
+        t.iv = setInterval(() => {
+          t.rem--;
+          if (d) d.textContent = formatTime(Math.max(0, t.rem));
+          if (t.rem <= 0) {
+            clearInterval(t.iv);
+            t.running = false;
+            t.finished = true;
+            w?.classList.add('finished');
+            if (b) { b.textContent = '完成'; b.classList.remove('running'); }
+          }
+        }, 1000);
+      }
+    };
+
+    window.resetTimer = function(id, defaultSec) {
+      if (timers[id]?.iv) clearInterval(timers[id].iv);
+      timers[id] = { rem: defaultSec, running: false, finished: false, iv: null };
+      document.getElementById(`tw-${id}`)?.classList.remove('finished');
+      const d = document.getElementById(`tt-${id}`);
+      const b = document.getElementById(`tb-${id}`);
+      if (d) d.textContent = formatTime(defaultSec);
+      if (b) { b.textContent = '开始'; b.classList.remove('running'); }
+    };
+
+    function renderAll(pop = false) {
+      renderMeatTabs();
+      renderHero();
+      renderIngredients(pop);
+      renderSteps();
+      renderChefTips();
+    }
+
+    const slider = document.getElementById('servingsSlider');
+    const setServings = v => {
+      state.servings = Math.max(1, Math.min(6, Number(v)));
+      slider.value = state.servings;
+      document.getElementById('servingsVal').textContent = state.servings;
+      renderIngredients(true);
+      renderSteps();
+    };
+    slider.addEventListener('input', e => setServings(e.target.value));
+    document.getElementById('btnMinus').addEventListener('click', () => setServings(state.servings - 1));
+    document.getElementById('btnPlus').addEventListener('click', () => setServings(state.servings + 1));
+
+    document.querySelectorAll('#porkSubBar .sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.porkSub = btn.dataset.sub;
+        renderMeatTabs();
+        renderIngredients(true);
+      });
+    });
+
+    document.querySelectorAll('#flavorSeg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.flavor = btn.dataset.flavor;
+        document.querySelectorAll('#flavorSeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderHero();
+        renderIngredients(true);
+        renderSteps();
+      });
+    });
+
+    document.querySelectorAll('#methodSeg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.method = btn.dataset.method;
+        document.querySelectorAll('#methodSeg .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        clearCookTimers();
+        renderHero();
+        renderSteps();
+      });
+    });
+
+    document.getElementById('resetPrepBtn').addEventListener('click', () => {
+      state.checked.clear();
+      renderIngredients(false);
+    });
+
+    renderAll(false);
+  </script>
+</body>
+</html>

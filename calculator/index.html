@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenCode Go ($10/月) vs DeepSeek 官方 API — 交互式对比计算器</title>
+  <!-- Tailwind 3.4.17 compiled from this file; regenerate when adding utility classes. -->
+  <style id="utilities">*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.h-2{height:.5rem}.h-3{height:.75rem}.h-72{height:18rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-24{width:6rem}.w-3{width:.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50\/40{background-color:#fffbeb66}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/40{background-color:#eff6ff66}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-teal-50\/40{background-color:#f0fdfa66}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-75{opacity:.75}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/70:hover{background-color:#f8fafcb3}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:w-28{width:7rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+  <script async id="charts" src="/chart-4.4.1.js"></script>
+  <style>
+    body {
+      font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+    .preset-active {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+  </style>
+  <link rel="icon" href="../maria.svg">
+  <link rel="stylesheet" href="../home.css">
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <a class="mv-home" href="../"><img src="../maria.svg" width="34" height="34" alt="">← 返回首页</a>
+    <!-- Header -->
+    <header class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-2">
+            <span>DeepSeek-V4.1-Flash-1214</span>
+            <span class="text-blue-300">·</span>
+            <span>2026 年 12 月数据</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            OpenCode Go ($10/月) vs DeepSeek 官方 API
+          </h1>
+          <p class="text-slate-500 text-sm mt-1">
+            切换档位、计费时段与你的真实调用习惯，实时计算 Token 容量、月度账单与滚动限额风险。
+          </p>
+        </div>
+
+        <!-- Global Quick Toggles -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex rounded-xl p-1 bg-slate-100 border border-slate-200" role="group" aria-label="Go 模型档位">
+            <button id="btnTierStandard" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-active" type="button">
+              标准版 ($100 额度)
+            </button>
+            <button id="btnTierFast" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive" type="button">
+              Fast 版 ($20 额度)
+            </button>
+          </div>
+          <div class="flex rounded-xl p-1 bg-slate-100 border border-slate-200" role="group" aria-label="时段计价">
+            <button id="btnTimeOffpeak" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-active" type="button">
+              非高峰
+            </button>
+            <button id="btnTimeMixed" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive" type="button">
+              50/50 混合
+            </button>
+            <button id="btnTimePeak" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive" type="button">
+              高峰
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Billing Cycle & FX bar -->
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-500 font-medium">OpenCode Go 付费周期：</span>
+          <button data-cycle="monthly" class="cycle-btn px-2.5 py-1 rounded-lg border border-blue-600 bg-blue-50 text-blue-700 font-medium transition" type="button">月付 $10/月</button>
+          <button data-cycle="quarterly" class="cycle-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition" type="button">季付 $9.50/月</button>
+          <button data-cycle="semiannual" class="cycle-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition" type="button">半年付 $9.25/月</button>
+          <button data-cycle="annual" class="cycle-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition" type="button">年付 $9.00/月</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="fxRate" class="text-slate-500 whitespace-nowrap">人民币参考汇率：1 USD =</label>
+          <input id="fxRate" type="range" min="6.5" max="7.6" step="0.05" value="7.10" class="w-24 sm:w-28" />
+          <span id="fxRateVal" class="font-semibold text-slate-800 w-10 text-right">7.10</span>
+          <span class="text-slate-500">CNY</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
+        <div class="text-xs font-medium text-slate-500">OpenCode Go 等效额度</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiGoAllowance" class="text-2xl sm:text-3xl font-bold text-blue-600">$100</span>
+          <span id="kpiGoRatio" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">10× 官方总量</span>
+        </div>
+        <p id="kpiGoSub" class="text-xs text-slate-500 mt-1.5">实付 $10.00/月（约 ¥71.00）</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
+        <div class="text-xs font-medium text-slate-500">当前场景 · 月度总 Token</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiTotalTokens" class="text-2xl sm:text-3xl font-bold text-slate-900">1.65 亿</span>
+          <span id="kpiTotalReqs" class="text-xs text-slate-500">3,300 次/月</span>
+        </div>
+        <p id="kpiTokenBreakdown" class="text-xs text-slate-500 mt-1.5">新输入 2,640万 · 缓存 1.32亿 · 输出 660万</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
+        <div class="text-xs font-medium text-slate-500">DeepSeek 官方 API 月账单</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiOfficialUsd" class="text-2xl sm:text-3xl font-bold text-teal-600">$8.32</span>
+          <span id="kpiOfficialCny" class="text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">官方人民币价 ¥55.44</span>
+        </div>
+        <p id="kpiOfficialSub" class="text-xs text-slate-500 mt-1.5">按实际用量计费，无最低消费</p>
+      </div>
+
+      <div id="kpiVerdictCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
+        <div class="text-xs font-medium text-slate-500">当前场景推荐方案</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiVerdictTitle" class="text-xl sm:text-2xl font-bold text-teal-700">DeepSeek 官方更省</span>
+        </div>
+        <p id="kpiVerdictDesc" class="text-xs text-slate-600 mt-1.5">月消耗未满 $10，按量付费省 $1.68/月</p>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Usage Simulator Controls -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-col gap-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">真实场景用量模拟器</h2>
+          <p class="text-xs text-slate-500 mt-0.5">点选预设或拖动滑块，实时对比账单与限额</p>
+        </div>
+
+        <!-- Presets -->
+        <div class="grid grid-cols-2 gap-2">
+          <button data-preset="coding" class="preset-btn preset-active text-left px-3 py-2 rounded-xl border border-slate-200 text-xs transition" type="button">
+            <div class="font-semibold">写代码 Agent</div>
+            <div class="text-xs">高缓存 · 150次/天</div>
+          </button>
+          <button data-preset="heavy" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 hover:bg-slate-50 transition" type="button">
+            <div class="font-semibold">重度全天开发</div>
+            <div class="text-xs">600次/天 · 超$10</div>
+          </button>
+          <button data-preset="chat" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 hover:bg-slate-50 transition" type="button">
+            <div class="font-semibold">日常轻量问答</div>
+            <div class="text-xs">无缓存 · 30次/天</div>
+          </button>
+          <button data-preset="batch" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 hover:bg-slate-50 transition" type="button">
+            <div class="font-semibold">大文档批处理</div>
+            <div class="text-xs">50K输入 · 100次/天</div>
+          </button>
+        </div>
+
+        <!-- Sliders -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-600 font-medium">每日请求次数</span>
+              <span class="font-semibold text-slate-900"><span id="valReqDay">150</span> 次/天</span>
+            </div>
+            <input id="slReqDay" type="range" min="10" max="2000" step="10" value="150" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-600 font-medium">单次新输入（未命中缓存）</span>
+              <span class="font-semibold text-slate-900"><span id="valFreshIn">8.0</span>K tokens</span>
+            </div>
+            <input id="slFreshIn" type="range" min="0.5" max="100" step="0.5" value="8" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-600 font-medium">单次缓存读取（命中 Prompt Cache）</span>
+              <span class="font-semibold text-slate-900"><span id="valCacheIn">40.0</span>K tokens</span>
+            </div>
+            <input id="slCacheIn" type="range" min="0" max="200" step="2" value="40" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-600 font-medium">单次模型输出</span>
+              <span class="font-semibold text-slate-900"><span id="valOut">2.0</span>K tokens</span>
+            </div>
+            <input id="slOut" type="range" min="0.2" max="16" step="0.2" value="2" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-600 font-medium">每月活跃天数</span>
+              <span class="font-semibold text-slate-900"><span id="valDays">22</span> 天/月</span>
+            </div>
+            <input id="slDays" type="range" min="1" max="31" step="1" value="22" class="w-full" />
+          </div>
+        </div>
+
+        <!-- OpenCode Go Rolling Limit Health -->
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-800">OpenCode Go 额度健康度</span>
+            <span id="healthBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">充裕</span>
+          </div>
+
+          <div class="space-y-2 text-[11px]">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-600">月额度占用（上限 <span id="limMonthUsd">$100</span>）</span>
+                <span id="pctMonth" class="font-semibold text-slate-800">8.3%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="barMonth" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 8.3%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-600">估算周占用（上限 50% = <span id="limWeekUsd">$50</span>）</span>
+                <span id="pctWeek" class="font-semibold text-slate-800">4.2%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="barWeek" class="bg-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 4.2%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-600">单日集中使用 vs 5小时窗口（<span id="lim5hUsd">$20</span>）</span>
+                <span id="pct5h" class="font-semibold text-slate-800">1.9%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="bar5h" class="bg-sky-500 h-2 rounded-full transition-all duration-300" style="width: 1.9%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            注：5 小时上限按「假设全天流量集中在 5 小时内」估算最紧工况；若分散在全天则压力更小。
+          </p>
+        </div>
+      </aside>
+
+      <!-- Right: Charts -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <!-- Chart 1: Max Tokens per $10 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">同花 $10 可用 Token 上限对比（单位：亿 tokens）</h2>
+              <p id="chart1Subtitle" class="text-xs text-slate-500 mt-0.5">
+                当前：标准版 · 非高峰时段｜包含「纯输入 / 纯输出 / 你当前自定义配比」
+              </p>
+            </div>
+            <div class="flex items-center gap-3 text-xs shrink-0">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-600 inline-block"></span>OpenCode Go</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-teal-500 inline-block"></span>DeepSeek 官方 (USD)</span>
+            </div>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="tokenBarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Actual Monthly Cost Curve -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">不同月用量下的真实账单曲线（美元）</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                横轴为「按官方美元价折算的月消耗金额」，超出 Go 月额度后按补充余额（Pay-as-you-go）计费。
+              </p>
+            </div>
+            <div class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg shrink-0">
+              当前你的需求：<span id="curDemandMarker" class="text-slate-900 font-bold">$8.32</span>
+            </div>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="costCurveChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unit Pricing & Rules Matrix -->
+    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow">
+      <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-900">详细规则与单价对照表（DeepSeek-V4.1-Flash-1214）</h2>
+        <span class="text-xs text-slate-500">所有单价均为每 100 万（1M）tokens</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-5 py-3 font-semibold border-b border-slate-200">对比维度</th>
+              <th class="px-5 py-3 font-semibold border-b border-slate-200 text-blue-700">OpenCode Go 标准版</th>
+              <th class="px-5 py-3 font-semibold border-b border-slate-200 text-indigo-700">OpenCode Go Fast 版</th>
+              <th class="px-5 py-3 font-semibold border-b border-slate-200 text-teal-700">DeepSeek 官方 API</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">计费方式与月度额度</td>
+              <td class="px-5 py-3 font-semibold text-blue-700">$10/月 → $100 等效额度</td>
+              <td class="px-5 py-3 font-semibold text-indigo-700">$10/月 → $20 等效额度</td>
+              <td class="px-5 py-3 font-semibold text-teal-700">按量付费，无月费门槛</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">非高峰单价（入 / 缓 / 出）</td>
+              <td class="px-5 py-3">$0.15 / $0.003 / $0.60</td>
+              <td class="px-5 py-3">$0.30 / $0.006 / $1.20</td>
+              <td class="px-5 py-3">$0.15 / $0.003 / $0.60<br><span class="text-xs text-slate-500">人民币：¥1.00 / ¥0.02 / ¥4.00</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">高峰单价（入 / 缓 / 出）</td>
+              <td class="px-5 py-3">$0.30 / $0.006 / $1.20</td>
+              <td class="px-5 py-3">$0.60 / $0.012 / $2.40</td>
+              <td class="px-5 py-3">$0.30 / $0.006 / $1.20<br><span class="text-xs text-slate-500">人民币：¥2.00 / ¥0.04 / ¥8.00</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">滚动限额</td>
+              <td class="px-5 py-3">5h: $20 · 周: $50 · 月: $100<br><span class="text-xs text-slate-500">预估 43,300 次 / 5h</span></td>
+              <td class="px-5 py-3">5h: $4 · 周: $10 · 月: $20<br><span class="text-xs text-slate-500">预估 4,300 次 / 5h</span></td>
+              <td class="px-5 py-3 text-teal-700 font-medium">无 5h/周滚动限额，并发 2,500</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">多模型共用</td>
+              <td class="px-5 py-3" colspan="2">与 Kimi K3.x、GLM-5.x、Qwen3.8/4、MiniMax M3/M4 等 30+ 模型共享同一额度池</td>
+              <td class="px-5 py-3">仅 DeepSeek 系列（V4.1 Flash / V4 Pro）</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3 font-medium text-slate-700">客户端与隐私/区域要求</td>
+              <td class="px-5 py-3" colspan="2">需带 <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">x-opencode-session</code> 会话头；隐私设置需开启 Global 区域；ZDR 按月续签（当前至 2026-12-31）</td>
+              <td class="px-5 py-3">任意脚本/IDE 可直连；原生支持 FIM 补全、对话前缀续写与国内支付</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer Sources -->
+    <footer class="text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 px-1">
+      <div>
+        数据来源：
+        <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">OpenCode Go 控制台</a> ·
+        <a href="https://opencode.ai/docs/console/go/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">OpenCode Go 文档</a> ·
+        <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">DeepSeek 官方 API 定价</a>
+      </div>
+      <div>统计基准：2026 年 12 月 24 日 · 实际可用 Token 随 Prompt 缓存命中率浮动</div>
+    </footer>
+  </div>
+
+  <script>
+    // Verified Grounded Pricing Data (Dec 2026)
+    const RATES = {
+      officialUsd: {
+        offpeak: { in: 0.15, cache: 0.003, out: 0.60 },
+        peak:    { in: 0.30, cache: 0.006, out: 1.20 }
+      },
+      officialCny: {
+        offpeak: { in: 1.00, cache: 0.02, out: 4.00 },
+        peak:    { in: 2.00, cache: 0.04, out: 8.00 }
+      },
+      go: {
+        standard: {
+          allowance: 100,
+          est5h: 43300,
+          mult: 1 // same unit rate as official USD
+        },
+        fast: {
+          allowance: 20,
+          est5h: 4300,
+          mult: 2 // 2x unit rate vs standard
+        }
+      },
+      cycles: {
+        monthly:    { label: '月付', price: 10.00 },
+        quarterly:  { label: '季付', price: 9.50 },
+        semiannual: { label: '半年付', price: 9.25 },
+        annual:     { label: '年付', price: 9.00 }
+      }
+    };
+
+    const PRESETS = {
+      coding: { reqDay: 150, freshIn: 8,  cacheIn: 40, out: 2.0, days: 22 },
+      heavy:  { reqDay: 600, freshIn: 12, cacheIn: 60, out: 3.0, days: 26 },
+      chat:   { reqDay: 30,  freshIn: 2,  cacheIn: 0,  out: 1.0, days: 20 },
+      batch:  { reqDay: 100, freshIn: 50, cacheIn: 0,  out: 0.2, days: 20 }
+    };
+
+    const state = {
+      planTier: 'standard',
+      timeWindow: 'offpeak',
+      billingCycle: 'monthly',
+      fxRate: 7.10,
+      reqDay: 150,
+      freshIn: 8,
+      cacheIn: 40,
+      out: 2.0,
+      days: 22
+    };
+
+    let tokenBarChart = null;
+    let costCurveChart = null;
+
+    function getUnitRates(source) {
+      const pair = source === 'cny' ? RATES.officialCny : RATES.officialUsd;
+      if (state.timeWindow === 'offpeak') return { ...pair.offpeak };
+      if (state.timeWindow === 'peak') return { ...pair.peak };
+      return {
+        in: (pair.offpeak.in + pair.peak.in) / 2,
+        cache: (pair.offpeak.cache + pair.peak.cache) / 2,
+        out: (pair.offpeak.out + pair.peak.out) / 2
+      };
+    }
+
+    function fmtChineseTokens(tokens) {
+      if (tokens >= 1e8) return (tokens / 1e8).toFixed(2) + ' 亿';
+      if (tokens >= 1e4) return Math.round(tokens / 1e4).toLocaleString('en-US') + ' 万';
+      return Math.round(tokens).toLocaleString('en-US');
+    }
+
+    function fmtMoney(num, prefix = '$') {
+      return prefix + num.toFixed(2);
+    }
+
+    function updateToggleStyles() {
+      const stdBtn = document.getElementById('btnTierStandard');
+      const fastBtn = document.getElementById('btnTierFast');
+      stdBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' + (state.planTier === 'standard' ? 'tab-active' : 'tab-inactive');
+      fastBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' + (state.planTier === 'fast' ? 'tab-active' : 'tab-inactive');
+
+      ['offpeak', 'mixed', 'peak'].forEach(tw => {
+        const id = tw === 'offpeak' ? 'btnTimeOffpeak' : tw === 'mixed' ? 'btnTimeMixed' : 'btnTimePeak';
+        document.getElementById(id).className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' + (state.timeWindow === tw ? 'tab-active' : 'tab-inactive');
+      });
+
+      document.querySelectorAll('.cycle-btn').forEach(btn => {
+        const isActive = btn.dataset.cycle === state.billingCycle;
+        btn.className = 'cycle-btn px-2.5 py-1 rounded-lg border text-xs sm:text-sm transition ' +
+          (isActive ? 'border-blue-600 bg-blue-50 text-blue-700 font-medium' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50');
+      });
+    }
+
+    function renderAll() {
+      updateToggleStyles();
+
+      const usdRate = getUnitRates('usd');
+      const cnyRate = getUnitRates('cny');
+      const goTier = RATES.go[state.planTier];
+      const goMonthlyFee = RATES.cycles[state.billingCycle].price;
+
+      // Per-request token counts (raw)
+      const freshPerReq = state.freshIn * 1000;
+      const cachePerReq = state.cacheIn * 1000;
+      const outPerReq = state.out * 1000;
+      const totalPerReq = Math.max(freshPerReq + cachePerReq + outPerReq, 1);
+
+      const totalReqs = state.reqDay * state.days;
+      const totalFresh = freshPerReq * totalReqs;
+      const totalCache = cachePerReq * totalReqs;
+      const totalOut = outPerReq * totalReqs;
+      const totalTokens = totalFresh + totalCache + totalOut;
+
+      // Official costs
+      const offUsd = (totalFresh / 1e6) * usdRate.in + (totalCache / 1e6) * usdRate.cache + (totalOut / 1e6) * usdRate.out;
+      const offCny = (totalFresh / 1e6) * cnyRate.in + (totalCache / 1e6) * cnyRate.cache + (totalOut / 1e6) * cnyRate.out;
+
+      // Go allowance consumption (in USD equivalent of Go's metering)
+      const goAllowanceUsed = offUsd * goTier.mult;
+      const goOverflow = Math.max(0, goAllowanceUsed - goTier.allowance);
+      // Note: extra usage beyond allowance bills at standard pay-as-you-go (offUsd equivalent of overflow)
+      const goEffectiveTotalUsd = goMonthlyFee + (goOverflow / goTier.mult);
+
+      const effectiveRatio = goTier.allowance / (10 * goTier.mult);
+
+      // Update KPI 1
+      document.getElementById('kpiGoAllowance').textContent = '$' + goTier.allowance;
+      document.getElementById('kpiGoRatio').textContent = effectiveRatio === 1 ? '1× 官方总量（更快）' : effectiveRatio + '× 官方总量';
+      document.getElementById('kpiGoRatio').className = 'text-xs font-semibold px-2 py-0.5 rounded-full ' +
+        (effectiveRatio > 1 ? 'bg-blue-50 text-blue-700' : 'bg-indigo-50 text-indigo-700');
+      document.getElementById('kpiGoSub').textContent = `实付 $${goMonthlyFee.toFixed(2)}/月（约 ¥${(goMonthlyFee * state.fxRate).toFixed(2)}）`;
+
+      // Update KPI 2
+      document.getElementById('kpiTotalTokens').textContent = fmtChineseTokens(totalTokens);
+      document.getElementById('kpiTotalReqs').textContent = totalReqs.toLocaleString('en-US') + ' 次/月';
+      document.getElementById('kpiTokenBreakdown').textContent =
+        `新输入 ${fmtChineseTokens(totalFresh)} · 缓存 ${fmtChineseTokens(totalCache)} · 输出 ${fmtChineseTokens(totalOut)}`;
+
+      // Update KPI 3
+      document.getElementById('kpiOfficialUsd').textContent = fmtMoney(offUsd);
+      document.getElementById('kpiOfficialCny').textContent = `官方人民币价 ¥${offCny.toFixed(2)}`;
+      document.getElementById('kpiOfficialSub').textContent = `按汇率 ${state.fxRate.toFixed(2)} 折美元 ≈ $${(offCny / state.fxRate).toFixed(2)}`;
+
+      // Update KPI 4 (Verdict)
+      const offCnyInUsd = offCny / state.fxRate;
+      const verdictTitle = document.getElementById('kpiVerdictTitle');
+      const verdictDesc = document.getElementById('kpiVerdictDesc');
+      const verdictCard = document.getElementById('kpiVerdictCard');
+      if (offUsd <= goMonthlyFee) {
+        const diff = goMonthlyFee - offUsd;
+        verdictTitle.textContent = 'DeepSeek 官方更省';
+        verdictTitle.className = 'text-xl sm:text-2xl font-bold text-teal-700';
+        verdictCard.className = 'bg-teal-50/40 rounded-2xl border border-teal-200 p-4 sm:p-5 card-shadow';
+        verdictDesc.textContent = `月消耗未满 $${goMonthlyFee.toFixed(2)}，官方按量省 $${diff.toFixed(2)}/月（按人民币价省约 ¥${(goMonthlyFee * state.fxRate - offCny).toFixed(1)}）`;
+      } else if (goOverflow === 0) {
+        const diff = offUsd - goMonthlyFee;
+        verdictTitle.textContent = state.planTier === 'standard' ? 'OpenCode Go 超值' : 'OpenCode Go 持平/略省';
+        verdictTitle.className = 'text-xl sm:text-2xl font-bold text-blue-700';
+        verdictCard.className = 'bg-blue-50/40 rounded-2xl border border-blue-200 p-4 sm:p-5 card-shadow';
+        verdictDesc.textContent = state.planTier === 'standard'
+          ? `对比官方美元价省 $${diff.toFixed(2)}/月（仅花官方价的 ${((goMonthlyFee / offUsd) * 100).toFixed(0)}%）`
+          : `Fast 版仅 $20 额度，当前场景对比官方人民币价 ${offCnyInUsd > goMonthlyFee ? '省' : '多花'} $${Math.abs(offCnyInUsd - goMonthlyFee).toFixed(2)}/月`;
+      } else {
+        verdictTitle.textContent = 'Go 额度已满（需叠加）';
+        verdictTitle.className = 'text-xl sm:text-2xl font-bold text-amber-700';
+        verdictCard.className = 'bg-amber-50/40 rounded-2xl border border-amber-200 p-4 sm:p-5 card-shadow';
+        verdictDesc.textContent = `超出部分将额外扣费，总账单约 $${goEffectiveTotalUsd.toFixed(2)}/月（仍比官方省 $${(offUsd - goEffectiveTotalUsd).toFixed(2)}）`;
+      }
+
+      // Rolling Limits Health
+      const dailyAllowanceUsed = goAllowanceUsed / Math.max(state.days, 1);
+      const weeklyAllowanceUsed = dailyAllowanceUsed * Math.min(state.days, 7);
+      const monthLimit = goTier.allowance;
+      const weekLimit = goTier.allowance * 0.5;
+      const h5Limit = goTier.allowance * 0.2;
+
+      const pctMonth = (goAllowanceUsed / monthLimit) * 100;
+      const pctWeek = (weeklyAllowanceUsed / weekLimit) * 100;
+      const pct5h = (dailyAllowanceUsed / h5Limit) * 100;
+
+      document.getElementById('limMonthUsd').textContent = '$' + monthLimit;
+      document.getElementById('limWeekUsd').textContent = '$' + weekLimit;
+      document.getElementById('lim5hUsd').textContent = '$' + h5Limit;
+
+      document.getElementById('pctMonth').textContent = pctMonth.toFixed(1) + '%';
+      document.getElementById('pctWeek').textContent = pctWeek.toFixed(1) + '%';
+      document.getElementById('pct5h').textContent = pct5h.toFixed(1) + '%';
+
+      const setBar = (id, pct, baseColor) => {
+        const el = document.getElementById(id);
+        el.style.width = Math.min(pct, 100).toFixed(1) + '%';
+        if (pct >= 100) el.className = 'bg-rose-500 h-2 rounded-full transition-all duration-300';
+        else if (pct >= 75) el.className = 'bg-amber-500 h-2 rounded-full transition-all duration-300';
+        else el.className = baseColor + ' h-2 rounded-full transition-all duration-300';
+      };
+      setBar('barMonth', pctMonth, 'bg-blue-600');
+      setBar('barWeek', pctWeek, 'bg-indigo-500');
+      setBar('bar5h', pct5h, 'bg-sky-500');
+
+      const healthBadge = document.getElementById('healthBadge');
+      const maxPct = Math.max(pctMonth, pctWeek, pct5h);
+      if (maxPct >= 100) {
+        healthBadge.textContent = '触发限额';
+        healthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+      } else if (maxPct >= 75) {
+        healthBadge.textContent = '接近上限';
+        healthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+      } else {
+        healthBadge.textContent = '充裕';
+        healthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      }
+
+      // Slider readouts
+      document.getElementById('valReqDay').textContent = state.reqDay;
+      document.getElementById('valFreshIn').textContent = state.freshIn.toFixed(1);
+      document.getElementById('valCacheIn').textContent = state.cacheIn.toFixed(1);
+      document.getElementById('valOut').textContent = state.out.toFixed(1);
+      document.getElementById('valDays').textContent = state.days;
+      document.getElementById('fxRateVal').textContent = state.fxRate.toFixed(2);
+      document.getElementById('curDemandMarker').textContent = fmtMoney(offUsd);
+
+      const twLabel = state.timeWindow === 'offpeak' ? '非高峰时段' : state.timeWindow === 'peak' ? '高峰时段' : '50/50 混合时段';
+      const tierLabel = state.planTier === 'standard' ? '标准版 ($100 额度)' : 'Fast 版 ($20 额度)';
+      document.getElementById('chart1Subtitle').textContent = `当前：${tierLabel} · ${twLabel}｜包含「纯输入 / 纯输出 / 你当前自定义配比」`;
+
+      // Update Chart 1: Max tokens per $10 budget (in 亿 = 1e8 tokens)
+      const pureInGo = ((goTier.allowance / (usdRate.in * goTier.mult)) * 1e6) / 1e8;
+      const pureInOff = ((10 / usdRate.in) * 1e6) / 1e8;
+      const pureOutGo = ((goTier.allowance / (usdRate.out * goTier.mult)) * 1e6) / 1e8;
+      const pureOutOff = ((10 / usdRate.out) * 1e6) / 1e8;
+
+      const avgPricePer1M = ((freshPerReq / 1e6) * usdRate.in + (cachePerReq / 1e6) * usdRate.cache + (outPerReq / 1e6) * usdRate.out) / (totalPerReq / 1e6);
+      const mixGo = ((goTier.allowance / (avgPricePer1M * goTier.mult)) * 1e6) / 1e8;
+      const mixOff = ((10 / avgPricePer1M) * 1e6) / 1e8;
+
+      if (!window.Chart) return;
+      updateTokenBarChart([pureInGo, pureOutGo, mixGo], [pureInOff, pureOutOff, mixOff]);
+      updateCostCurveChart(goMonthlyFee, goTier, usdRate, cnyRate, offUsd);
+    }
+
+    function updateTokenBarChart(goData, offData) {
+      const ctx = document.getElementById('tokenBarChart').getContext('2d');
+      const labels = ['纯输入（无缓存）', '纯输出', '当前自定义配比（含缓存）'];
+
+      if (tokenBarChart) {
+        tokenBarChart.data.datasets[0].data = goData;
+        tokenBarChart.data.datasets[1].data = offData;
+        tokenBarChart.update('none');
+        return;
+      }
+
+      tokenBarChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'OpenCode Go ($10/月)',
+              data: goData,
+              backgroundColor: '#2563eb',
+              borderRadius: 6,
+              barPercentage: 0.72,
+              categoryPercentage: 0.65
+            },
+            {
+              label: 'DeepSeek 官方 API ($10)',
+              data: offData,
+              backgroundColor: '#14b8a6',
+              borderRadius: 6,
+              barPercentage: 0.72,
+              categoryPercentage: 0.65
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => {
+                  const val = c.parsed.x;
+                  return `${c.dataset.label}: ${fmtChineseTokens(val * 1e8)} tokens`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                callback: (v) => v + ' 亿',
+                color: '#64748b',
+                font: { size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: '#334155',
+                font: { size: 12, weight: '500' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateCostCurveChart(goFee, goTier, usdRate, cnyRate, currentOffUsd) {
+      const ctx = document.getElementById('costCurveChart').getContext('2d');
+      const xs = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 120];
+      const maxGoUsdValue = goTier.allowance / goTier.mult; // $100 for standard, $10 for fast
+      const cnyToUsdRatio = (cnyRate.in / state.fxRate) / usdRate.in;
+
+      const goLine = xs.map(x => {
+        if (x <= maxGoUsdValue) return Number(goFee.toFixed(2));
+        return Number((goFee + (x - maxGoUsdValue)).toFixed(2));
+      });
+      const offUsdLine = xs.map(x => x);
+      const offCnyInUsdLine = xs.map(x => Number((x * cnyToUsdRatio).toFixed(2)));
+
+      if (costCurveChart) {
+        costCurveChart.data.datasets[0].data = goLine;
+        costCurveChart.data.datasets[1].data = offUsdLine;
+        costCurveChart.data.datasets[2].data = offCnyInUsdLine;
+        costCurveChart.update('none');
+        return;
+      }
+
+      costCurveChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: xs.map(x => '$' + x),
+          datasets: [
+            {
+              label: 'OpenCode Go 实付（超额叠加余额）',
+              data: goLine,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.08)',
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.05,
+              pointRadius: 3
+            },
+            {
+              label: 'DeepSeek 官方 API（美元价）',
+              data: offUsdLine,
+              borderColor: '#0d9488',
+              borderWidth: 2,
+              borderDash: [5, 4],
+              fill: false,
+              tension: 0,
+              pointRadius: 2
+            },
+            {
+              label: 'DeepSeek 官方 API（人民币价折美元）',
+              data: offCnyInUsdLine,
+              borderColor: '#f59e0b',
+              borderWidth: 2,
+              fill: false,
+              tension: 0,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { boxWidth: 12, font: { size: 11 }, color: '#475569' }
+            },
+            tooltip: {
+              callbacks: {
+                title: (items) => `月用量需求：${items[0].label}（按官方美元价计）`,
+                label: (c) => `${c.dataset.label}: $${c.parsed.y.toFixed(2)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#f8fafc' },
+              ticks: { color: '#64748b', font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                callback: (v) => '$' + v,
+                color: '#64748b',
+                font: { size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function clearPresetHighlight() {
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.remove('preset-active');
+        b.classList.add('text-slate-700');
+      });
+    }
+
+    function bindEvents() {
+      document.getElementById('btnTierStandard').addEventListener('click', () => {
+        state.planTier = 'standard';
+        renderAll();
+      });
+      document.getElementById('btnTierFast').addEventListener('click', () => {
+        state.planTier = 'fast';
+        renderAll();
+      });
+      document.getElementById('btnTimeOffpeak').addEventListener('click', () => {
+        state.timeWindow = 'offpeak';
+        renderAll();
+      });
+      document.getElementById('btnTimeMixed').addEventListener('click', () => {
+        state.timeWindow = 'mixed';
+        renderAll();
+      });
+      document.getElementById('btnTimePeak').addEventListener('click', () => {
+        state.timeWindow = 'peak';
+        renderAll();
+      });
+
+      document.querySelectorAll('.cycle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.billingCycle = btn.dataset.cycle;
+          renderAll();
+        });
+      });
+
+      document.getElementById('fxRate').addEventListener('input', (e) => {
+        state.fxRate = parseFloat(e.target.value);
+        renderAll();
+      });
+
+      const sliderMap = [
+        ['slReqDay', 'reqDay'],
+        ['slFreshIn', 'freshIn'],
+        ['slCacheIn', 'cacheIn'],
+        ['slOut', 'out'],
+        ['slDays', 'days']
+      ];
+      let pendingFrame;
+      sliderMap.forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state[key] = parseFloat(e.target.value);
+          cancelAnimationFrame(pendingFrame);
+          pendingFrame = requestAnimationFrame(() => {
+            clearPresetHighlight();
+            renderAll();
+          });
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.reqDay = p.reqDay;
+          state.freshIn = p.freshIn;
+          state.cacheIn = p.cacheIn;
+          state.out = p.out;
+          state.days = p.days;
+
+          document.getElementById('slReqDay').value = p.reqDay;
+          document.getElementById('slFreshIn').value = p.freshIn;
+          document.getElementById('slCacheIn').value = p.cacheIn;
+          document.getElementById('slOut').value = p.out;
+          document.getElementById('slDays').value = p.days;
+
+          clearPresetHighlight();
+          btn.classList.add('preset-active');
+          btn.classList.remove('text-slate-700');
+          renderAll();
+        });
+      });
+    }
+
+    bindEvents();
+    renderAll();
+    if (!window.Chart) document.getElementById('charts').addEventListener('load', renderAll, {once:true});
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/food/laoxiangji/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/food/hen.svg
+  Cache-Control: public, max-age=86400
+/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/calculator/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/fanqietang/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/maria.svg
+  Cache-Control: public, max-age=86400
+/home.css
+  Cache-Control: public, max-age=3600
+/chart-4.4.1.js
+  Cache-Control: public, max-age=31536000, immutable

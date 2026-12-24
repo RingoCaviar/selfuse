@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#412839">
+  <title>MariaViVi · 蝴蝶结女孩</title>
+  <circle cx="50" cy="51" r="47" fill="#ffdfb5"/>
+  <path d="M9 66C16 56 5 22 37 13Q42 11 48 12Q42 5 34 9Q48 -2 53 12C96 12 83 57 93 68Q86 89 50 88Q14 88 9 66"/>
+  <path fill="#704254" d="M19 42Q20 23 40 19Q26 26 19 42"/>
+  <path fill="#ff796e" stroke="#412839" stroke-width="3" d="M28 92Q50 63 72 92Q50 103 28 92Z"/>
+  <path fill="#fff" d="M37 83Q43 96 50 86Q57 96 63 83"/>
+  <path fill="#ffe3ca" d="M23 52Q41 49 50 29Q54 43 66 46L64 38Q70 48 78 51Q91 50 85 62L79 65Q74 82 50 82Q26 82 21 65Q9 62 15 53Q18 50 23 52"/>
+  <g fill="#ff9b98"><ellipse cx="30" cy="65" rx="6" ry="3.6"/><ellipse cx="70" cy="65" rx="6" ry="3.6"/></g>
+  <ellipse cx="36" cy="57" rx="3.8" ry="5.6"/><circle cx="37" cy="55" r="1.5" fill="white"/>
+  <path d="M59 59Q64 52 69 58M45 67Q50 74 55 67" stroke="#412839" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+  <g stroke="#412839" stroke-width="3" fill="#ff675f" transform="rotate(25 75 19)">
+    <path d="M75 18Q54 -1 57 21Q57 37 75 23Q95 37 93 17Q93 3 75 18Z"/>
+    <circle cx="75" cy="20" r="5" fill="#ffbc55"/>
+  </g>
+</svg>
