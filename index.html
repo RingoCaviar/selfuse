@@ -7,9 +7,98 @@
 <title>我的导航 · MariaViVi</title>
 <link rel="icon" href="maria.svg">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mv-theme')||'light'}catch{}</script>
-<link rel="stylesheet" href="hub.css">
-<link rel="modulepreload" href="apps/common.js">
-<script type="module" src="hub.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f9f9f5;--paper:#fff;--ink:#1c322e;--dim:#566861;--line:#dce3dd;--accent:#14614e;--wash:#e4f2ea;--hot:#a33e17;--soft:#f1f3ef;color-scheme:light}
+:root[data-theme=dark]{--bg:#141d20;--paper:#1e2a2e;--ink:#f2f5ed;--dim:#b6c6c5;--line:#39494a;--accent:#98e7c1;--wash:#274439;--hot:#ffb68d;--soft:#263438;color-scheme:dark}
+body{margin:auto;width:min(1150px,100% - 48px);background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+button,input,textarea,select,.button{font:inherit;font-size:15px;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:9px 14px;min-height:44px;max-width:100%;min-width:0}
+button,.button{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;touch-action:manipulation}
+button:hover,.button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.primary,button[aria-pressed=true]:not(.star){background:var(--accent);color:var(--paper);border-color:transparent}
+:focus-visible{outline:3px solid #df7940;outline-offset:2px}
+header,footer,.bar,.welcome,.row,.brand,.item,.item a,h1,h2,#search label,.quicklinks,.chip{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.welcome{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:780}
+.row,.quicklinks{flex-wrap:wrap}
+header button,#close{background:transparent}
+.icon{width:21px;height:21px;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none;display:block}
+#theme{padding:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.5vw,42px);line-height:1.3;letter-spacing:-.04em}
+h2{font-size:20px}h3{font-size:17px}
+p,small,.muted,footer,#today{color:var(--dim);font-size:14px}
+.welcome{padding:36px 0 30px}
+#today{margin-bottom:6px}
+#search{width:min(52%,540px)}
+#search label{padding:0 16px;background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 16px #1d3a3406}
+#search label:focus-within{border-color:var(--accent)}
+#search input{padding:16px 0;flex:1;outline:none;border:none;background:none;font-size:16px}
+#search input::placeholder{color:var(--dim)}
+kbd{font:13px system-ui;background:var(--soft);border-radius:6px;padding:4px 8px;color:var(--dim)}
+#quick>div{display:flex;gap:18px;align-items:center;margin:0 0 18px}
+#quick h2{font-size:15px;white-space:nowrap}
+.chip{gap:6px;background:var(--paper);border:1px solid var(--line);font-size:14px;padding:8px 13px;border-radius:24px}
+.chip .icon{width:17px;height:17px}
+.chip:hover{border-color:var(--accent)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:12px}
+nav section{scroll-margin-top:20px}
+nav h2{padding:15px 18px;background:var(--tint);color:var(--tone);border-radius:15px;justify-content:space-between;margin-bottom:5px}
+nav h2 .icon{width:33px;height:33px;stroke-width:1.55}
+.item{border-bottom:1px solid var(--line);gap:2px;min-width:0}
+.item a{flex:1;min-width:0;padding:13px 3px;gap:12px;min-height:72px}
+.item a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.item strong{display:block;font-size:16px}
+.item small{display:block;font-size:13px;overflow-wrap:anywhere}
+.tile{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--tone);flex:none}
+.tile .icon{width:26px;height:26px}
+.star{color:var(--dim);width:40px;min-height:44px;border:0;background:none;padding:0}
+.star .icon{width:18px;height:18px}
+.star[aria-pressed=true] .icon,.star:hover .icon{fill:#ffc350;color:#985b0b}
+[data-theme=dark] nav h2,[data-theme=dark] .tile{background:color-mix(in srgb,var(--tone) 52%,var(--paper));color:var(--tint)}
+#matches .item{max-width:820px}
+footer{border-top:1px solid var(--line);padding:20px 0;margin-top:46px}
+#workspace{max-width:940px;margin:auto}
+.back{display:inline-block;margin:22px 0 10px;padding:6px 0;color:var(--accent)}
+#workspace h1{font-size:clamp(24px,4vw,34px)}
+#app{margin:24px 0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.panel,dialog{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;min-width:0;color:var(--ink)}
+dialog{width:min(540px,95vw)}
+dialog p{margin:20px 0}
+dialog::backdrop{background:#132c2866}
+#notice:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--ink);color:var(--bg);border-radius:14px;z-index:10;max-width:90vw}
+.stack{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.split{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+textarea{resize:vertical;width:100%;min-height:165px;display:block;line-height:1.6}
+input[type=number]{width:110px}
+input[type=range],input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+input[type=checkbox]{min-height:20px;width:20px}
+label{font-size:15px;max-width:100%;min-width:0}
+#app{overflow-wrap:anywhere}
+#date{width:min(100%,320px);padding-inline:6px}
+#app img,#app canvas{max-width:100%}
+#app pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:60vh;overflow:auto;font-size:14px}
+#app a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.large{font-size:clamp(28px,6vw,48px);font-weight:750;overflow-wrap:anywhere;line-height:1.25}
+.center{text-align:center;justify-items:center}
+[hidden]{display:none!important}
+@media(max-width:960px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+body{width:calc(100% - 32px)}
+header{height:70px}header button{padding:8px;font-size:14px}.brand{font-size:18px;gap:4px}.brand img{width:36px;height:36px}
+.welcome{display:grid;gap:20px;padding:24px 0;grid-template-columns:minmax(0,1fr)}
+#search{width:100%}kbd{display:none}
+nav,.split{grid-template-columns:minmax(0,1fr)}
+nav{gap:24px}nav h2{padding:10px 16px}
+#quick>div{align-items:start;flex-direction:column;gap:8px}
+.panel{padding:15px}input,select,textarea{font-size:16px}
+.row{gap:7px}.item a{padding:11px 2px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -44,5 +133,321 @@
 <p id="report" role="status"></p>
 </dialog>
 <div id="notice" role="status"></div>
+<script type="module">
+// The navigation and helpers are inline so they can run on the first response.
+const $=s=>document.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const app=$('#app')
+function el(parent,tag,text,cls){
+ const e=document.createElement(tag)
+ if(text!=null)e.textContent=text
+ if(cls)e.className=cls
+ parent.append(e)
+ return e
+}
+function button(parent,label,fn,cls){
+ const b=el(parent,'button',label,cls)
+ b.type='button'
+ b.onclick=fn
+ return b
+}
+function read(key,fallback=[]){
+ try{return JSON.parse(localStorage.getItem('mv-'+key))??fallback}catch{return fallback}
+}
+function save(key,value){
+ try{localStorage.setItem('mv-'+key,JSON.stringify(value));return true}
+ catch{notice('浏览器存储不可用或空间不足');return false}
+}
+let timeout
+function notice(message){
+ $('#notice').textContent=message
+ clearTimeout(timeout)
+ timeout=setTimeout(()=>$('#notice').textContent='',3500)
+}
+function download(data,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(data)
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);notice('已复制')}
+ catch{notice('浏览器未允许复制，请选中文字后手动复制')}
+}
+const loaded=new Map()
+function script(src){
+ if(!loaded.has(src))loaded.set(src,new Promise((ok,fail)=>{
+  const s=document.createElement('script')
+  s.onload=()=>ok()
+  s.onerror=()=>{loaded.delete(src);fail(Error('资源加载失败，请刷新重试'))}
+  s.src=src
+  document.head.append(s)
+ }))
+ return loaded.get(src)
+}
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)]
+
+const paths={
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ moon:'M20 15A9 9 0 0 1 9 3 9.4 9.4 0 1 0 20 15Z',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+ star:'M12 2l3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z',
+ food:'M2 11h20Q20 20 12 20T2 11ZM8 22h8M7 8Q6 4 17 2M13 8l8-5',
+ tools:'M3 8h18v12H3zM8 8V4h8v4M3 13h18M8 12v3m8-3v3',
+ dev:'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
+ games:'M8 6h8q4 0 5 7t-5 3H8q-6 4-5-3t5-7ZM6 11h4m-2-2v4m7-1h.2M18 10h.2',
+ life:'M12 21C-9 8 8-3 12 8 16-3 33 8 12 21ZM6 12h3l2-2 2 5 2-3h3',
+ ai:'M10 4Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 4ZM19 2v6m-3-3h6',
+ hoc:'M5 12q0-7 8-7 7 1 6 9Q18 21 9 20L3 18l4-2ZM12 5Q8 0 15 3q6-2 3 4m1 2 4 2-4 2m-4-4h.1M8 13q2 5 5 1',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4m6 0h4M5 13h3m7 0h3',
+ soup:'M12 7C-4 0 2 23 12 21 22 23 28 0 12 7ZM7 4l5 4 5-4M12 8l1-6M7 11l-1 3',
+ image:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M17 8h.1',
+ qr:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h4m-7 4h2m5 0h.1M6 6h1m10 0h1M6 17h1',
+ text:'M3 8V4h18v4M12 4v16m-4 0h8',
+ draw:'M3 8l10-5 8 5v10l-9 4-9-5zM3 8l9 5 9-5M12 13v9M8 14h.1M16 16h.1M12 8h.1',
+ json:'M9 3Q5 3 6 8q0 4-4 4 4 0 4 4-1 5 3 5M15 3q4 0 3 5 0 4 4 4-4 0-4 4 1 5-3 5M11 9h2m-2 6h2',
+ codec:'M3 8h17l-4-4M21 16H4l4 4',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',
+ diff:'M9 3H3v18h6M15 3h6v18h-6M6 11h4m4 0h4m-2-2v4',
+ merge:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 3h7m-3.5-3.5v7',
+ mines:'M18 14a7 7 0 1 1-14 0 7 7 0 0 1 14 0M11 7q1-6 5-3M20 2v4m-2-2h4M7 14l2-3',
+ sudoku:'M3 3h18v18H3zM3 9h18M9 3v18m6-18v18M3 15h18',
+ gomoku:'M4 2v20M20 2v20M2 4h20M2 20h20M12 4v4m0 8v4M4 12h4m8 0h4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+ menu:'M2 17h20M4 17a8 8 0 0 1 16 0M12 9V5m-2 0h4M5 21h14',
+ week:'M3 5h18v16H3zM7 3v5m10-5v5M3 11h18M7 15h3m4 0h3M7 18h3',
+ focus:'M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 6V2m-3 0h6m3 6 3-3M12 14l3-4',
+ calc:'M5 2h14v20H5zM8 6h8m-8 5h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0v4M8 19h1m3 0h1',
+ token:'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10',
+ prompts:'M3 4h18v13H9l-6 5ZM7 9l3 2-3 2m6 0h4'
+}
+function icon(id){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 24 24')
+ svg.setAttribute('class','icon')
+ svg.setAttribute('aria-hidden','true')
+ svg.innerHTML='<path d="'+paths[id]+'"/>'
+ return svg
+}
+const groups=[
+ ['food','美食区','#ffe8bd','#824117',[
+ ['hoc','老乡鸡食谱','门店菜品与配料','food/laoxiangji/'],['book','程序员做饭指南','HowToCook · 374 道食谱','food/howtocook/'],['soup','海底捞番茄汤','底料版与纯手工版','food/fanqietang/']]],
+ ['tools','实用工具','#dceaff','#265289',[
+ ['image','图片工具箱','裁剪、压缩与批量转格式'],['qr','二维码','生成、美化与识别'],['text','文本工具箱','去重、排序、统计与替换'],['draw','随机抽签','转盘、名单与分组']]],
+ ['games','游戏区','#def0d9','#2a623d',[
+ ['merge','数芽合成','滑动合并相同数字'],['mines','扫雷','标记雷区，清空安全格'],['sudoku','数独','三档难度与提示'],['gomoku','五子棋','人机对弈与双人对战']]],
+ ['dev','开发工具','#e4e5fb','#464985',[
+ ['json','JSON 工具箱','校验、格式化与树形查看'],['codec','编解码','Base64、URL 与 Unicode'],['time','时间戳转换','秒、毫秒与时区'],['diff','代码对比','逐行查看增删差异']]],
+ ['life','生活区','#ffe0d8','#923d32',[
+ ['menu','今天吃什么','按食材推荐菜谱'],['week','一周食谱','安排三餐与采购清单'],['focus','番茄钟','专注计时与休息提醒']]],
+ ['ai','AI 专区','#f4e2f2','#743058',[
+ ['calc','API 费用计算器','OpenCode Go 与 DeepSeek','calculator/'],['token','Token 估算','文本长度与费用预估'],['prompts','Prompt 收藏夹','分类整理与一键复制']]]
+]
+const entries=groups.flatMap(([group,,tint,tone,items])=>items.map(([id,name,desc,href])=>({id,name,desc,href:href||'?app='+id,group,tint,tone})))
+const lookup=id=>entries.find(d=>d.id===id)
+const theme=$('#theme')
+function paint(){
+ const dark=document.documentElement.dataset.theme==='dark'
+ theme.replaceChildren(icon(dark?'sun':'moon'))
+ theme.title=dark?'切换浅色':'切换深色'
+}
+theme.onclick=()=>{
+ const mode=document.documentElement.dataset.theme==='dark'?'light':'dark'
+ document.documentElement.dataset.theme=mode
+ try{localStorage.setItem('mv-theme',mode)}catch{}
+ paint()
+}
+paint()
+const recent=id=>save('recent',[id,...read('recent').filter(v=>v!==id)].slice(0,5))
+function pin(parent,d){
+ const star=button(parent,'',()=>{
+  const a=read('pins')
+  save('pins',a.includes(d.id)?a.filter(i=>i!==d.id):[d.id,...a])
+  refresh()
+ },'star')
+ star.append(icon('star'));star.dataset.id=d.id
+}
+function refresh(){
+ const pins=read('pins')
+ for(const b of document.querySelectorAll('.star')){
+  const on=pins.includes(b.dataset.id)
+  b.setAttribute('aria-pressed',on)
+  b.title=(on?'取消收藏':'收藏置顶')+lookup(b.dataset.id).name
+  b.setAttribute('aria-label',b.title)
+ }
+ const quick=$('#quick');quick.replaceChildren()
+ for(const [name,ids] of [['我的收藏',pins],['最近使用',read('recent')]]){
+  if(!ids.length)continue
+  const row=el(quick,'div');el(row,'h2',name)
+  const links=el(row,'div',null,'quicklinks')
+  for(const d of ids.map(lookup).filter(Boolean)){
+   const a=el(links,'a',d.name,'chip');a.prepend(icon(d.id));a.href=d.href;if(!d.href.startsWith('?'))a.onclick=()=>recent(d.id)
+  }
+ }
+}
+function style(node,tint,tone){
+ node.style.setProperty('--tint',tint);node.style.setProperty('--tone',tone)
+}
+function item(parent,d){
+ const row=el(parent,'div',null,'item')
+ style(row,d.tint,d.tone)
+ const a=el(row,'a');a.href=d.href;if(!d.href.startsWith('?'))a.onclick=()=>recent(d.id)
+ el(a,'span',null,'tile').append(icon(d.id))
+ const label=el(a,'span')
+ el(label,'strong',d.name);el(label,'small',d.desc)
+ pin(row,d)
+}
+$('#stats').textContent=groups.length+' 个分区 · '+entries.length+' 个入口'
+const manage=$('#manage')
+$('#backup').onclick=()=>manage.showModal()
+$('#close').onclick=()=>manage.close()
+$('#clearHistory').onclick=()=>{if(save('recent',[])){refresh();$('#report').textContent='已清空最近使用'}}
+const keys=['theme','pins','recent','cookbook','howtocook','prompts','week','focus','best','grocery']
+function archive(){
+ const data={}
+ for(const k of keys){const value=localStorage.getItem('mv-'+k);if(value!==null)data[k]=value}
+ return data
+}
+$('#export').onclick=()=>download(new Blob([JSON.stringify({format:'MariaViVi-1',data:archive()})],{type:'application/json'}),'MariaViVi.json')
+$('#restore').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+  if(file.size>8000000)throw Error()
+  const {format,data}=JSON.parse(await file.text())
+  if(format!=='MariaViVi-1'||!data||Array.isArray(data)||typeof data!=='object')throw Error()
+  for(const [k,v] of Object.entries(data)){
+   if(!keys.includes(k)||typeof v!=='string')throw Error()
+   if(k==='theme'){if(!['light','dark'].includes(v))throw Error();continue}
+   const a=JSON.parse(v)
+   if(['pins','recent','cookbook','howtocook','grocery'].includes(k)&&(!Array.isArray(a)||a.some(s=>typeof s!=='string')))throw Error()
+   if(k==='week'&&(!Array.isArray(a)||a.length!==21||a.some(s=>typeof s!=='string')))throw Error()
+   if(k==='prompts'&&(!Array.isArray(a)||a.some(p=>!['name','tag','body'].every(x=>typeof p[x]==='string'))))throw Error()
+   if(['focus','best'].includes(k)&&!Number.isSafeInteger(a))throw Error()
+  }
+  if(!confirm('用备份覆盖当前浏览器的全部站点记录？'))return
+  const old=archive()
+  function write(values){
+   for(const k of keys)localStorage.removeItem('mv-'+k)
+   for(const [k,v] of Object.entries(values))localStorage.setItem('mv-'+k,v)
+  }
+  try{write(data)}catch(err){write(old);throw err}
+  location.reload()
+ }catch{$('#report').textContent='无法导入，请检查备份格式和浏览器存储空间。'}
+}
+// Keep shareable tool URLs and normal browser history without fetching this document again.
+const homeTitle=document.title
+let active,session
+const search=$('#search input'),matches=$('#matches')
+const current=()=>lookup(new URLSearchParams(location.search).get('app'))
+function showPage(){
+ const selected=current()
+ if(selected&&!selected.href.startsWith('?'))return location.replace(selected.href)
+ session?.abort()
+ active=selected
+ app.oninput=null
+ app.replaceChildren()
+ $('#title').replaceChildren()
+ $('#pin').replaceChildren()
+ $('#front').hidden=!!selected
+ $('#workspace').hidden=!selected
+ if(!selected){
+  document.title=homeTitle
+  refresh()
+  return
+ }
+ session=new AbortController()
+ const {signal}=session
+ document.title=selected.name+' · MariaViVi'
+ $('#title').append(icon(selected.id),selected.name)
+ pin($('#pin'),selected)
+ recent(selected.id)
+ refresh()
+ if(selected.group==='games'&&!$('link[href="apps/games.css"]')){
+  const sheet=el(document.head,'link')
+  sheet.rel='stylesheet'
+  sheet.href='apps/games.css'
+ }
+ const pending=setTimeout(()=>{if(!signal.aborted&&!app.hasChildNodes())app.textContent='正在加载…'},180)
+ const needsFood=selected.id==='week'||selected.id==='menu'
+ Promise.all([import('./apps/'+selected.group+'.js?v=2'),needsFood?loadFood():null])
+ .then(([module,food])=>{
+  if(signal.aborted)return
+  app.replaceChildren()
+  return module.mount(selected.id,{$,all,app,el,button,read,save,copy,notice,download,script,pick,signal,searchFood:food?.searchFood})
+ }).catch(err=>{
+  if(!signal.aborted)app.textContent='打开失败，请刷新重试。'
+  console.error(err)
+ }).finally(()=>clearTimeout(pending))
+}
+
+function loadFood(){
+ return Promise.all([import('./apps/recipes.js?v=2'),script('food/howtocook/catalog.js'),script('food/laoxiangji/menu.js')])
+ .then(([recipes])=>recipes)
+}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ const a=e.target.closest('a')
+ if(!a||a.target||a.hasAttribute('download'))return
+ const home=a.matches('header .brand,#workspace > .back')
+ const tool=a.getAttribute('href')?.startsWith('?app=')
+ if(!home&&!tool)return
+ e.preventDefault()
+ if(home&&search.value){search.value='';search.oninput()}
+ if(location.href!==a.href)history.pushState(null,'',a.href)
+ showPage()
+ scrollTo(0,0)
+ const heading=$(tool?'#title':'#hello')
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+})
+addEventListener('popstate',()=>{if(current()!==active)showPage()})
+
+{
+ const now=new Date(),hour=now.getHours()
+ $('#today').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
+ $('#hello').textContent=(hour<5?'夜深了':hour<11?'早上好':hour<14?'中午好':hour<18?'下午好':'晚上好')+'，ViVi'
+ for(const [id,name,tint,tone] of groups){
+  const section=el($('nav'),'section');section.id=id;style(section,tint,tone)
+  el(section,'h2',name).append(icon(id))
+  for(const d of entries.filter(d=>d.group===id))item(section,d)
+ }
+ showPage()
+ addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+ $('#glass').append(icon('search'))
+ addEventListener('keydown',e=>{
+  if(!active&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!manage.open){e.preventDefault();search.focus();search.select()}
+ })
+ let seq=0
+ search.oninput=async()=>{
+  const n=++seq,q=search.value.trim().toLowerCase()
+  matches.hidden=!q;$('#browse').hidden=!!q;matches.replaceChildren()
+  if(!q)return
+  for(const d of entries)if((d.name+d.desc+groups.find(g=>g[0]===d.group)[1]).toLowerCase().includes(q))item(matches,d)
+  refresh()
+  const msg=el(matches,'p','正在搜索食谱…')
+  await new Promise(resolve=>setTimeout(resolve,180))
+  if(seq!==n)return
+  try{
+   const {searchFood}=await loadFood()
+   const rows=await searchFood(q)
+   if(seq!==n)return
+   msg.textContent=rows.length?'相关食谱 · '+rows.length+' 道':matches.querySelector('a')?'':'没有找到匹配的内容'
+   let offset=0
+   function next(){
+    for(const dish of rows.slice(offset,offset+25)){
+     const a=el(el(matches,'div',null,'item'),'a')
+     a.href=dish.url;a.append(icon('food'),dish.name);el(a,'small',dish.source)
+    }
+    offset+=25
+    if(offset<rows.length){const more=button(matches,'更多食谱',()=>{more.remove();next()})}
+   }
+   next()
+  }catch{msg.textContent='食谱读取失败，请重试'}
+ }
+ $('#search').onsubmit=e=>{e.preventDefault();matches.querySelector('a')?.click()}
+}
+</script>
 </body>
 </html>

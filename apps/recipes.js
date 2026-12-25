@@ -1,9 +1,7 @@
-import {script} from './common.js'
 let catalog
 const normalize=s=>s.toLowerCase().replaceAll('西红柿','番茄').replaceAll('马铃薯','土豆')
 export async function searchFood(query=''){
  if(!catalog){
-  await Promise.all([script('food/howtocook/catalog.js'),script('food/laoxiangji/menu.js')])
   catalog=[
    ...dishes.map(d=>({name:d.name,url:'food/howtocook/#'+d.id,source:'做饭指南',cat:groups[d.group],
     items:d.ingredients.replace(/[（(][^）)]*[）)]/g,'').split(/\s+/).filter(Boolean),

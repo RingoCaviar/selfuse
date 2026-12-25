@@ -1,7 +1,23 @@
-/food/howtocook/*
-  Cache-Control: public, max-age=300
-/food/laoxiangji/*
+/food/howtocook/
   Cache-Control: public, max-age=60, stale-while-revalidate=300
+/food/laoxiangji/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/food/howtocook/cook.js
+  Cache-Control: public, max-age=300
+/food/howtocook/cook.css
+  Cache-Control: public, max-age=300
+/food/laoxiangji/app.js
+  Cache-Control: public, max-age=300
+/food/howtocook/pot.svg
+  Cache-Control: public, max-age=86400
+/food/howtocook/catalog.js
+  Cache-Control: public, max-age=3600
+/food/howtocook/recipes/*
+  Cache-Control: public, max-age=3600
+/food/laoxiangji/menu.js
+  Cache-Control: public, max-age=3600
+/food/dish-art.js
+  Cache-Control: public, max-age=3600
 /food/hen.svg
   Cache-Control: public, max-age=86400
 /food/kitchen.js
@@ -18,10 +34,6 @@
   Cache-Control: public, max-age=86400
 /home.css
   Cache-Control: public, max-age=3600
-/hub.css
-  Cache-Control: public, max-age=300
-/hub.js
-  Cache-Control: public, max-age=300
 /apps/*
   Cache-Control: public, max-age=300
 /chart-4.4.1.js
