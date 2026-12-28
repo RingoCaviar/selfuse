@@ -8,6 +8,7 @@ const {chromium} = require(path.join(home,'node_modules','playwright-core'))
 const root = path.resolve(__dirname,'..')
 const origin = 'https://mariavivi.invalid'
 const types = {html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',json:'application/json',woff2:'font/woff2',ico:'image/x-icon'}
+types.mp3='audio/mpeg'
 function snapshot(){
   const files=new Map(), hash=createHash('sha256')
   function visit(dir){

@@ -1,0 +1,32 @@
+{
+  "id": "openai-chat",
+  "name": "OpenAI Chat",
+  "version": 2,
+  "task": "chat",
+  "adapter": "openai-chat",
+  "path": "/v1/chat/completions",
+  "method": "POST",
+  "auth": "bearer",
+  "request": {},
+  "output": {},
+  "parameters": {
+    "reasoning.effort": ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+  },
+  "encodes": [
+    "chat",
+    "instructions",
+    "stream",
+    "tools",
+    "image",
+    "file",
+    "search.web",
+    "temperature",
+    "topP",
+    "maxOutputTokens",
+    "reasoning.effort",
+    "reasoning.enabled",
+    "json",
+    "json_schema"
+  ],
+  "completion": "terminal"
+}

@@ -1,0 +1,872 @@
+/* Workbench foundation: shared UI tokens and low-cost polish for the main app shell. */
+#canvas-navigation {
+    --canvas-navigation-inset: clamp(0px, (var(--canvas-navigation-canvas-width, 100vw) - 112px) / 2, 16px);
+    --canvas-navigation-tool-gap: 4px;
+    --canvas-navigation-tool-padding: 6px;
+    --canvas-navigation-popup-gap: 8px;
+    --canvas-navigation-safe-top: 12px;
+    --canvas-navigation-popup-space: calc(var(--canvas-navigation-top, 100dvh - 64px) - var(--canvas-navigation-safe-top) - var(--canvas-navigation-popup-gap));
+    --canvas-navigation-popup-width: calc(var(--canvas-navigation-canvas-width, 100vw) - 2 * var(--canvas-navigation-inset));
+    position: absolute; right: var(--canvas-navigation-inset); bottom: 16px; z-index: calc(var(--layer-toolbar) - 1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--canvas-navigation-tool-gap);
+    padding: var(--canvas-navigation-tool-padding);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--canvas-navigation-inset));
+    color: var(--text-primary);
+}
+#canvas-navigation,
+.canvas-viewport-tools {
+    border: 1px solid var(--panel-border); border-radius: 10px;
+    background: color-mix(in srgb, var(--panel-bg-strong) 92%, var(--panel-primary-action-bg));
+    box-shadow: var(--panel-shadow-soft);
+}
+#canvas-navigation:has(.canvas-zoom-menu[open]) {
+    z-index: var(--layer-menu);
+}
+.canvas-viewport-tools { display: contents; }
+#canvas-navigation.has-space-for-run-scope:has(> .canvas-run-scope-trigger:not([hidden])) {
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+#canvas-navigation.has-space-for-run-scope:has(> .canvas-run-scope-trigger:not([hidden])) > .canvas-viewport-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-navigation-tool-gap);
+    padding: var(--canvas-navigation-tool-padding);
+}
+#canvas-navigation button {
+    background: var(--panel-control-bg); color: var(--text-primary); border: 1px solid var(--panel-control-border);
+    border-radius: 6px; padding: 6px 8px; cursor: pointer; white-space: nowrap;
+}
+:is(#canvas-navigation, .canvas-viewport-tools) > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 34px;
+    height: 34px;
+}
+:is(#canvas-navigation, .canvas-viewport-tools) > button:not(.canvas-run-scope-trigger) {
+    background: transparent;
+    border-color: transparent;
+}
+:is(#canvas-navigation, .canvas-viewport-tools) > :is(button, details) { flex: 0 0 auto; }
+#canvas-navigation > .canvas-inline-edit-size:not([hidden]) {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: max-content;
+    padding: 0 10px;
+    background: var(--panel-bg-strong);
+    border: 1px solid var(--panel-border);
+}
+#canvas-navigation > .canvas-inline-edit-size[hidden] { display: none; }
+#canvas-navigation :is(.canvas-node-search-toggle, .canvas-fit-view-toggle) {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+}
+#canvas-navigation :is(.canvas-node-search-toggle, .canvas-fit-view-toggle) svg {
+    display: block;
+    flex-shrink: 0;
+}
+#main-layout:has(.prompt-agent-panel.active) #canvas-navigation {
+    /* The canvas already reserves Agent's width on smaller desktops. */
+    left: var(--canvas-navigation-inset);
+    right: auto;
+}
+#main-layout:has(.prompt-agent-panel.active) :is(.canvas-node-search, .canvas-zoom-options) {
+    right: auto;
+    left: 0;
+}
+body:is(.toolbar-pinned, .toolbar-peek-active, .toolbar-controls-active) #canvas-navigation {
+    --canvas-navigation-safe-top: calc(var(--toolbar-height, 48px) + 8px);
+}
+:is(.canvas-node-search, .canvas-zoom-options) {
+    /* In short windows the popup may use part of the rail's space. */
+    --canvas-navigation-popup-floor: min(var(--canvas-navigation-popup-minimum), max(0px, 100dvh - var(--canvas-navigation-safe-top) - 8px));
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--canvas-navigation-popup-gap) - max(0px, var(--canvas-navigation-popup-floor) - var(--canvas-navigation-popup-space)));
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg-strong);
+    box-shadow: var(--panel-shadow-soft);
+}
+#canvas-navigation button:is(:hover,.is-active),
+.canvas-zoom-menu > summary:hover {
+    background: var(--panel-hover-bg);
+    border-color: var(--panel-hover-border);
+}
+#canvas-navigation :is(button, input, summary):focus-visible {
+    outline: 2px solid var(--text-link);
+    outline-offset: 2px;
+}
+/* The read-only output must let pointer activation reach its summary. */
+#zoom-level {
+    min-width: 42px;
+    color: var(--text-link);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+.canvas-zoom-menu > summary {
+    box-sizing: border-box;
+    height: 34px;
+    display: flex; align-items: center; gap: 3px; padding: 6px 4px; list-style: none; cursor: pointer;
+    border: 1px solid transparent; border-radius: 6px;
+}
+.canvas-zoom-menu > summary::-webkit-details-marker { display: none; }
+#canvas-navigation .canvas-node-search-toggle[aria-expanded="true"],
+#canvas-navigation .canvas-node-results .is-active,
+#canvas-navigation .canvas-zoom-options [aria-current="true"],
+.canvas-zoom-menu[open] > summary {
+    color: var(--text-link);
+    background: var(--panel-active-bg);
+    border-color: var(--panel-active-border, var(--panel-hover-border));
+}
+.canvas-zoom-options {
+    --canvas-navigation-popup-minimum: 48px;
+    width: min(160px, var(--canvas-navigation-popup-width));
+    max-height: clamp(var(--canvas-navigation-popup-floor), var(--canvas-navigation-popup-space), 280px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    border-radius: 9px;
+}
+#canvas-navigation :is(.canvas-zoom-options, .canvas-node-results) button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#canvas-navigation .canvas-zoom-options button {
+    position: relative;
+    padding-inline-end: 24px;
+}
+#canvas-navigation .canvas-zoom-options [aria-current="true"]::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 8px;
+    top: 50%;
+    width: 9px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-75%) rotate(-45deg);
+}
+#canvas-navigation .canvas-zoom-options button + button { margin-top: 4px; }
+#main-layout .prompt-agent-panel.active.needs-navigation-space {
+    bottom: var(--prompt-agent-navigation-space);
+}
+.canvas-node-search {
+    --canvas-navigation-popup-minimum: 88px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: min(340px, var(--canvas-navigation-popup-width));
+    max-height: clamp(var(--canvas-navigation-popup-floor), var(--canvas-navigation-popup-space), 368px);
+    overflow: hidden;
+    padding: 12px;
+    border-radius: 10px;
+}
+.search-open .canvas-node-search { display: flex; }
+.canvas-node-search input { flex: none; width: 100%; padding: 8px; color: var(--text-primary); background: var(--panel-input-bg); border: 1px solid var(--panel-input-border); border-radius: 6px; }
+.canvas-node-search input::placeholder {
+    color: color-mix(in srgb, var(--text-secondary) 72%, var(--text-primary));
+    opacity: 1;
+}
+.canvas-node-results { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#canvas-navigation .canvas-node-results .is-active { font-weight: 600; }
+#canvas-navigation .canvas-node-results button + button { margin-top: 4px; }
+.canvas-node-results p { margin: 4px 0; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-height: 360px) {
+    .canvas-node-search { gap: 4px; padding: 8px; }
+}
+body:has(.fullscreen-overlay.active) #canvas-navigation,
+body:has(#history-sidebar.active, #log-drawer.active, #asset-kit-drawer.active) #canvas-navigation,
+body:has(.painter-overlay.active) #canvas-navigation { visibility: hidden; }
+#canvas-navigation > .canvas-run-scope-trigger {
+    gap: 4px;
+    border-color: transparent;
+    background: var(--panel-primary-action-bg);
+    color: var(--panel-primary-action-text);
+    font-size: 12px;
+    font-weight: 650;
+}
+#canvas-navigation.has-space-for-run-scope > .canvas-run-scope-trigger {
+    gap: 6px;
+    height: auto;
+    min-width: 44px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+#canvas-navigation > .canvas-run-scope-trigger[hidden] { display: none; }
+#canvas-navigation > .canvas-run-scope-trigger:hover {
+    background: color-mix(in srgb, var(--panel-primary-action-bg) 90%, #000);
+    border-color: transparent;
+}
+#canvas-navigation > .canvas-run-scope-trigger[aria-expanded="true"] {
+    background: var(--panel-active-bg);
+    border-color: var(--panel-active-border, var(--panel-hover-border));
+    color: var(--text-primary);
+}
+
+#canvas-run-scope {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--text-primary);
+    background: var(--panel-bg-strong);
+    box-shadow: var(--panel-shadow-soft);
+    font: 13px/1.5 var(--font);
+}
+#canvas-run-scope:popover-open { display: flex; flex-direction: column; }
+#canvas-run-scope h2 { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+.canvas-run-scope-scroll {
+    min-height: 0;
+    margin-inline: -4px;
+    padding-inline: 4px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+#canvas-run-scope fieldset { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+#canvas-run-scope label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#canvas-run-scope label[hidden] { display: none; }
+#canvas-run-scope label:is(:hover, :has(:checked)) { background: var(--panel-hover-bg); }
+#canvas-run-scope input { margin: 0; accent-color: var(--accent-primary); }
+#canvas-run-scope :is(input, button):focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.canvas-run-scope-summary {
+    display: grid;
+    gap: 6px;
+    margin: 8px 0;
+    padding: 8px 6px 0;
+    border-top: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+.canvas-run-scope-summary strong { display: block; color: var(--text-primary); font-weight: 600; }
+.canvas-run-scope-summary [data-route-legend]::before {
+    display: inline-block;
+    width: 12px;
+    margin-right: 5px;
+    border-top: 2px solid var(--accent-primary);
+    content: '';
+    vertical-align: middle;
+}
+.canvas-run-scope-summary [data-route-legend="reuse"]::before { border-top-style: dashed; }
+.canvas-run-scope-summary p { margin: 0; }
+.canvas-run-scope-commerce { margin: 8px 0; padding: 8px 6px 0; border-top: 1px solid var(--panel-border); }
+.canvas-run-scope-commerce h3 { margin: 0 0 4px; font-size: 13px; font-weight: 650; }
+.canvas-run-scope-commerce-row { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.canvas-run-scope-commerce-row + .canvas-run-scope-commerce-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--panel-border);
+}
+.canvas-run-scope-commerce-row strong { font-weight: 600; }
+.canvas-run-scope-commerce-row p { margin: 0; }
+.canvas-run-scope-commerce-counts { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.canvas-run-scope-commerce-note { color: var(--text-warning, var(--text-primary)); }
+.canvas-run-scope-commerce-recovery {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+.canvas-run-scope-commerce-recovery p { flex: 1 1 12em; }
+#canvas-run-scope [data-commerce-run-settings] {
+    justify-self: start;
+    min-height: 30px;
+    margin-top: 3px;
+    padding: 3px 8px;
+    border: 1px solid var(--panel-control-border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: var(--panel-control-bg);
+    font: inherit;
+    cursor: pointer;
+}
+#canvas-run-scope [data-commerce-run-settings]:hover {
+    border-color: var(--panel-hover-border);
+    background: var(--panel-hover-bg);
+}
+#canvas-run-scope [data-confirm-run-scope] {
+    display: block;
+    flex: none;
+    min-height: 34px;
+    margin: 8px 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-control-border);
+    color: var(--text-primary);
+    background: var(--panel-control-bg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+#canvas-run-scope [data-confirm-run-scope]:hover:enabled { border-color: var(--accent-primary); }
+#canvas-run-scope [data-confirm-run-scope]:enabled {
+    border-color: transparent;
+    color: var(--panel-primary-action-text);
+    background: var(--panel-primary-action-bg);
+}
+#canvas-run-scope [data-confirm-run-scope]:disabled { cursor: default; color: var(--text-secondary); }
+body:has(> #canvas-run-scope:popover-open input[value="selected-only"]:checked) #nodes-layer > .node:not(.selected),
+body:has(> #canvas-run-scope:popover-open input[value="target-node"]:checked) #nodes-layer > .node:not(.selected, [data-canvas-run-route]) {
+    opacity: var(--node-batch-dimmed-opacity);
+    /* Keep the scope visible even when dense mode suppresses decorative filters. */
+    filter: var(--node-batch-dimmed-filter) !important;
+}
+#canvas-container .node[data-canvas-run-route]:not(.workflow-running-locked, .batch-connection-source)::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1.5px solid var(--accent-primary);
+    border-radius: inherit;
+    pointer-events: none;
+}
+#canvas-container .node[data-canvas-run-route="reuse"]:not(.workflow-running-locked, .batch-connection-source)::after { border-style: dashed; }
+#connections-group .connection-path[data-canvas-run-route] {
+    stroke: var(--accent-primary) !important;
+    stroke-width: 3.5;
+}
+#connections-group .connection-path[data-canvas-run-route="reuse"] { stroke-dasharray: 7 5; }
+@media (max-width: 1200px) {
+    #main-layout:has(.prompt-agent-panel.active) #canvas-navigation {
+        --canvas-navigation-tool-gap: 3px;
+        --canvas-navigation-tool-padding: 4px;
+    }
+    #main-layout:has(.prompt-agent-panel.active) #canvas-navigation > .canvas-run-scope-trigger span {
+        display: none;
+    }
+}
+@media (max-width: 430px) {
+    #canvas-navigation {
+        --canvas-navigation-tool-gap: 3px;
+        --canvas-navigation-tool-padding: 4px;
+    }
+    #canvas-navigation > .canvas-run-scope-trigger span { display: none; }
+}
+:root {
+    --surface-panel: var(--panel-bg, var(--bg-drawer));
+    --surface-panel-strong: var(--panel-bg-strong, var(--bg-drawer));
+    --surface-control: var(--panel-control-bg, rgba(255, 255, 255, 0.06));
+    --surface-control-hover: var(--panel-control-hover-bg, rgba(255, 255, 255, 0.1));
+    --surface-node: var(--bg-node);
+    --surface-node-header: var(--bg-node-header);
+    --border-subtle: var(--panel-border, rgba(255, 255, 255, 0.08));
+    --border-strong: var(--panel-border-strong, rgba(255, 255, 255, 0.14));
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 24%, transparent);
+    --elevation-panel: var(--panel-shadow-soft, 0 10px 28px rgba(0, 0, 0, 0.18));
+    --elevation-float: var(--panel-shadow-strong, 0 18px 48px rgba(0, 0, 0, 0.22));
+    --motion-fast: 0.16s ease;
+    --motion-standard: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    --density-control-height: 32px;
+    --density-toolbar-gap: 8px;
+    --node-action-size: 26px;
+    --node-port-hit-size: 18px;
+    --node-port-dot-size: 12px;
+    --floating-notices-top-offset: 14px;
+    --floating-notices-left-offset: 14px;
+    --floating-notices-width-limit: min(420px, calc(100% - 28px));
+    --floating-notices-left-drawer-offset: 400px;
+    --floating-notices-left-drawer-width: min(420px, calc(100% - 414px));
+    --floating-notices-workflow-offset: calc(var(--workflow-sidebar-width, 320px) + 20px);
+    --floating-notices-workflow-width: min(420px, calc(100% - (var(--workflow-sidebar-width, 320px) + 34px)));
+    --toast-right-offset: 20px;
+    --toast-bottom-offset: 20px;
+    --workbench-frame-border: var(--panel-border, var(--border-subtle));
+    --workbench-canvas-border: color-mix(in srgb, var(--workbench-frame-border) 82%, transparent);
+}
+
+body {
+    --floating-notices-top-offset: 14px;
+    --floating-notices-left-offset: 14px;
+    --floating-notices-width-limit: min(420px, calc(100% - 28px));
+    --toast-right-offset: 20px;
+    --toast-bottom-offset: 20px;
+}
+
+#toolbar,
+.drawer,
+.drawer-left,
+.context-menu,
+.toast,
+.theme-menu-panel,
+.modal-panel,
+.help-panel {
+    border-color: var(--border-subtle);
+}
+
+#toolbar {
+    gap: var(--density-toolbar-gap) 10px;
+    box-shadow: var(--elevation-panel);
+    transition:
+        transform var(--toolbar-slide-motion, var(--motion-standard)),
+        opacity var(--motion-fast),
+        box-shadow var(--motion-standard),
+        border-color var(--motion-fast);
+    will-change: auto;
+}
+
+#toolbar:hover,
+#toolbar:has(:focus-visible),
+#toolbar:has(details[open]),
+#toolbar:has(.btn.active:not(#btn-prompt-agent)),
+#toolbar:has([aria-expanded="true"]:not(#btn-prompt-agent)),
+body.toolbar-peek-active #toolbar,
+body.toolbar-pinned #toolbar {
+    will-change: transform;
+}
+
+.toolbar-toggle-group {
+    border-width: 1px;
+    background: var(--surface-control);
+    border-color: transparent;
+    transition:
+        background var(--motion-fast),
+        border-color var(--motion-fast),
+        color var(--motion-fast);
+}
+
+.toolbar-toggle-group:hover,
+.toolbar-toggle-group:focus-within {
+    background: var(--surface-control-hover);
+    border-color: var(--border-subtle);
+}
+
+.btn {
+    min-height: var(--density-control-height);
+    border-color: var(--border-subtle);
+    background: var(--surface-control);
+    transition:
+        background var(--motion-fast),
+        border-color var(--motion-fast),
+        color var(--motion-fast),
+        transform var(--motion-fast);
+}
+
+.btn:hover {
+    background: var(--surface-control-hover);
+    border-color: var(--border-strong);
+}
+
+.btn:focus-visible,
+.context-menu-item:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+#canvas-container {
+    background-color: var(--canvas-bg-color, var(--bg-canvas));
+    box-shadow: inset 0 0 0 1px var(--workbench-canvas-border);
+}
+
+#canvas-container > .canvas-grid {
+    opacity: var(--canvas-grid-opacity, 1);
+}
+
+.connection-path {
+    transition:
+        stroke-width var(--motion-fast),
+        stroke-opacity var(--motion-fast),
+        stroke var(--motion-fast);
+}
+
+.context-menu {
+    border-radius: 8px;
+    box-shadow: var(--elevation-float);
+}
+
+.context-menu-item {
+    transition:
+        background var(--motion-fast),
+        color var(--motion-fast);
+}
+
+.toast {
+    box-shadow: var(--elevation-float);
+    contain: layout paint;
+}
+
+/*
+ * Overlay avoidance contract:
+ * - Keep avoidance state on body-level custom properties so floating notices and toasts read one source of truth.
+ * - New left-edge drawers or help panels with top-left close/actions should extend
+ *   --floating-notices-left-offset / --floating-notices-width-limit via body:has(#panel.active).
+ * - Settings keeps the notification stack at its canvas anchor and receives pointer input through it.
+ * - Canvas navigation sets --toast-canvas-bottom-offset from its measured top edge, including expanded search.
+ * - If a legacy direct-positioning selector still overrides the variable result, add one bridge rule here on the
+ *   real container instead of scattering new hard-coded offsets back into legacy modules or feature-local CSS.
+ */
+#toolbar + #main-layout #canvas-container #floating-notices-container {
+    top: var(--floating-notices-top-offset);
+    left: var(--floating-notices-left-offset);
+    width: var(--floating-notices-width-limit);
+}
+
+/* Immersive editors own the whole viewport; transient application chrome must not leak through. */
+body:has(.fullscreen-overlay.active) #floating-notices-container,
+body:has(.fullscreen-overlay.active) #toast-container,
+body:has(.history-fullscreen-overlay:not(.hidden)) #floating-notices-container,
+body:has(.history-fullscreen-overlay:not(.hidden)) #toast-container,
+body:has(.painter-overlay.active) #floating-notices-container,
+body:has(.painter-overlay.active) #toast-container {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.toolbar-controls-active,
+body.toolbar-peek-active,
+body.toolbar-pinned {
+    --floating-notices-top-offset: calc(var(--toolbar-height, 48px) + 12px);
+    --visible-toolbar-height: var(--toolbar-height, 48px);
+}
+
+@media (hover: none), (pointer: coarse) {
+    body { --visible-toolbar-height: var(--toolbar-height, 48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.panel-motion-ignore-system) { --toolbar-slide-motion: 0s; }
+}
+
+/* Keep the notice stack against the canvas edge or the revealed toolbar. */
+#floating-notices-container:has(> .network-proxy-notice:not(.hidden)) {
+    --floating-notices-top-offset: var(--visible-toolbar-height, 0px);
+    --floating-notices-follow: top var(--toolbar-slide-motion, var(--motion-standard));
+}
+
+#toast-container {
+    pointer-events: none;
+    right: var(--toast-right-offset);
+    bottom: max(var(--toast-bottom-offset), var(--toast-canvas-bottom-offset, 0px));
+    translate: 0 var(--toast-zoom-lift, 0px);
+    /* Give the closing zoom list time to clear before the notice returns. */
+    --toast-zoom-transition: translate var(--surface-menu-duration, 0s) var(--menu-entry-easing, ease-out) var(--surface-exit-duration, 0s);
+    /* Keep feedback above the sheet until its closing fade finishes. */
+    --toast-layer-transition: z-index 0s var(--surface-exit-duration, 0s);
+    transition:
+        top var(--motion-standard),
+        right var(--motion-standard),
+        left var(--motion-standard),
+        var(--toast-zoom-transition),
+        var(--toast-layer-transition);
+}
+
+body:has(.canvas-zoom-menu[open]) #toast-container {
+    --toast-zoom-transition: translate var(--surface-menu-duration, 0s) var(--menu-entry-easing, ease-out);
+}
+
+#toast-container .toast {
+    pointer-events: auto;
+}
+
+#toast-container .toast-status {
+    pointer-events: none;
+}
+
+body:has(#image-parameter-panel:not([hidden]) .image-generation-batch:not([hidden])) #toast-container {
+    top: var(--floating-notices-top-offset);
+    bottom: auto;
+    flex-direction: column;
+}
+
+body:has(#image-parameter-panel:not([hidden]) .image-generation-batch:not([hidden])) #toast-container .toast.error .toast-message {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Keep transient overlays clear of active feature chrome before they can obscure controls. */
+body:has(#prompt-agent-panel.active) {
+    --toast-right-offset: calc(var(--prompt-agent-width, 720px) + 24px);
+    --floating-notices-width-limit: min(420px, max(0px, calc(100% - var(--prompt-agent-width, 720px) - var(--floating-notices-left-offset) - 24px)));
+}
+
+body:has(#prompt-agent-panel.active) #floating-notices-container {
+    transition: var(--floating-notices-follow, none);
+    overflow: hidden;
+}
+
+body:has(#prompt-agent-panel.active) #toast-container {
+    max-width: max(0px, calc(100% - var(--toast-right-offset) - 16px));
+    /* Track resizing immediately, without sweeping across the Agent surface. */
+    transition: var(--toast-zoom-transition), var(--toast-layer-transition);
+    overflow: hidden;
+}
+
+body:has(#prompt-agent-panel.active) #toast-container .toast {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+body:has(#prompt-agent-panel.active) #toast-container .toast-message {
+    min-width: 0;
+}
+
+/* Right drawers own their viewport edge. Keep feedback visible on the canvas side. */
+body:has(#history-sidebar.active, #log-drawer.active, #asset-kit-drawer.active) #toast-container {
+    --toast-zoom-lift: 0px;
+    right: auto;
+    left: 20px;
+    bottom: var(--toast-bottom-offset);
+    align-items: flex-start;
+}
+
+body:has(#statistics-sidebar.active),
+body:has(#cache-sidebar.active),
+body:has(#help-panel.active) {
+    --floating-notices-left-offset: var(--floating-notices-left-drawer-offset);
+    --floating-notices-width-limit: var(--floating-notices-left-drawer-width);
+}
+
+body:has(#workflow-sidebar.active) {
+    --floating-notices-left-offset: var(--floating-notices-workflow-offset);
+    --floating-notices-width-limit: var(--floating-notices-workflow-width);
+}
+
+body:has(#statistics-sidebar.active) #toolbar + #main-layout #canvas-container #floating-notices-container,
+body:has(#cache-sidebar.active) #toolbar + #main-layout #canvas-container #floating-notices-container {
+    left: var(--floating-notices-left-drawer-offset);
+    width: var(--floating-notices-left-drawer-width);
+}
+
+body:has(#workflow-sidebar.active) #toolbar + #main-layout #canvas-container #floating-notices-container {
+    left: var(--floating-notices-workflow-offset);
+    width: var(--floating-notices-workflow-width);
+}
+
+#settings-modal:not(.hidden) ~ #toast-container {
+    --toast-layer-transition: z-index 0s;
+}
+
+#selection-box {
+    border-color: var(--accent-primary);
+    background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-primary) 14%, transparent);
+}
+
+.drawer-content,
+.workflow-list-container,
+.cache-drawer-content,
+.history-grid,
+.history-fullscreen-list-virtual,
+.prompt-library-list,
+.settings-tab-content {
+    contain: layout paint;
+}
+
+.history-fullscreen-virtual-row,
+.history-card,
+.workflow-item,
+.cache-item,
+.prompt-card {
+    contain: layout paint;
+}
+
+body.is-interacting .connection-path,
+#connections-group.is-interacting .connection-path,
+#connections-group.is-dragging .connection-path {
+    transition: none !important;
+}
+
+html.animations-disabled #toolbar,
+html.animations-disabled .btn {
+    transition: none !important;
+}
+/* The docked node editor occupies a workbench column beside the canvas. */
+body:has(#main-layout > .image-parameter-panel.is-docked:not([hidden])) {
+    --node-parameter-dock-width: min(clamp(300px, 34vw, 380px), max(1px, calc(100vw - 72px)));
+    --node-parameter-dock-header-height: 44px;
+    --toast-right-offset: calc(var(--node-parameter-dock-width) + 16px);
+}
+
+body:has(#main-layout > .image-parameter-panel.is-docked:not([hidden])) #toast-container {
+    max-width: max(0px, calc(100% - var(--toast-right-offset) - 16px));
+}
+
+@media (max-width: 560px) {
+    body:has(#image-parameter-panel:not([hidden], .is-docked) .image-generation-batch:not([hidden])) #toast-container {
+        --reserve-parameter-toast-space: 1;
+        max-height: min(16dvh, 82px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        transition: none;
+    }
+    body:has(#image-parameter-panel:not([hidden], .is-docked) .image-generation-batch:not([hidden])) #toast-container .toast {
+        flex: none;
+    }
+
+    body:has(#main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"]:not([hidden])) #toast-container {
+        inset: calc(var(--floating-notices-top-offset) + var(--node-parameter-dock-header-height)) 12px auto;
+        max-width: none;
+        max-height: min(25dvh, 144px);
+        flex-direction: column;
+        gap: 4px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        transition: none;
+    }
+    /* A lone passive status can overlap the canvas in this compact layout.
+       Only capture input for interactive notifications or a scrollable stack. */
+    body:not(:has(#settings-modal:not(.hidden))):has(#main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"]:not([hidden]))
+        #toast-container:has(> .toast:not(.toast-status), > .toast + .toast) {
+        pointer-events: auto;
+    }
+    body:has(#main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"]:not([hidden])) #toast-container .toast {
+        flex: none;
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+    body:has(#main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"]:not([hidden])) #toast-container .toast:not(.update-download-toast) {
+        padding: 6px 8px;
+        gap: 6px;
+        font-size: 12px;
+    }
+}
+
+#main-layout > .image-parameter-panel.is-docked {
+    --node-parameter-dock-top: 0px;
+    position: relative;
+    z-index: auto;
+    flex: 0 0 var(--node-parameter-dock-width);
+    width: var(--node-parameter-dock-width);
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    padding-block-start: var(--node-parameter-dock-top);
+    border-inline-start: 1px solid var(--border-color);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-resize {
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 12px;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-resize::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 14px) auto auto 2px;
+    width: 2px;
+    height: 28px;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--text-secondary);
+    pointer-events: none;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-resize[aria-disabled="true"] {
+    cursor: default;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-resize[aria-disabled="true"]::after {
+    opacity: .45;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-resize:not([aria-disabled="true"]):is(:hover, :focus-visible)::after,
+#main-layout > .image-parameter-panel.is-docked.is-resizing .image-parameter-resize::after {
+    background: var(--accent-primary);
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-header {
+    display: flex;
+    min-height: var(--node-parameter-dock-header-height, 44px);
+    padding: 5px 12px 5px 16px;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-scroll {
+    flex: 1 1 auto;
+    padding: 12px 16px 16px;
+    overscroll-behavior: contain;
+}
+
+#main-layout > .image-parameter-panel.is-docked .image-parameter-context { display: none; }
+
+body:is(.toolbar-pinned, .toolbar-peek-active, .toolbar-controls-active) #main-layout > .image-parameter-panel.is-docked {
+    --node-parameter-dock-top: var(--toolbar-height, 48px);
+}
+
+@media (max-height: 360px) and (max-width: 560px) {
+    /* Keep the dock scrollable beside notices when the toolbar wraps. */
+    body:has(#main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"]:not([hidden])) #toast-container {
+        inset-inline: 4px auto;
+        max-width: 42vw;
+        max-height: min(25dvh, calc(100dvh - var(--floating-notices-top-offset) - var(--node-parameter-dock-header-height) - 4px));
+    }
+}
+
+@media (max-height: 360px) {
+    #main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"] {
+        /* Let the actions scroll into view when the toolbar and footer leave too little room. */
+        margin-block-start: var(--node-parameter-dock-top);
+        padding-block-start: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block-start: var(--node-parameter-dock-header-height);
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) transparent;
+    }
+
+    #main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"] .image-parameter-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: linear-gradient(var(--surface-panel-strong, var(--panel-bg)), var(--surface-panel-strong, var(--panel-bg))), var(--bg-canvas);
+    }
+
+    #main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"] .image-parameter-resize {
+        position: sticky;
+        inset: 0 auto auto 0;
+        z-index: 3;
+        order: -1;
+        align-self: flex-start;
+        flex: 0 0 var(--node-parameter-dock-header-height);
+        margin-block-end: calc(-1 * var(--node-parameter-dock-header-height));
+    }
+
+    #main-layout > .image-parameter-panel.is-docked[data-node-type="ECommerceImageSet"] .image-parameter-scroll {
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+}
+
+@media (min-width: 801px) {
+    #main-layout:has(> .image-parameter-panel.is-docked:not([hidden])) .prompt-agent-panel.active {
+        right: calc(var(--node-parameter-dock-width) + 12px);
+        max-width: min(45vw, calc(100% - var(--node-parameter-dock-width) - 136px));
+    }
+
+    #main-layout:has(> .image-parameter-panel.is-docked:not([hidden])) #canvas-container {
+        margin-right: 0;
+    }
+}

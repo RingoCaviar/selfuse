@@ -1,0 +1,24 @@
+// Public model API. Network access requires an explicit transport.
+export { createProtocolCatalog, protocolCatalog, recommendProtocol } from './protocols/catalog.js';
+export { createModelTransport, createMockTransport, createHttpBridge, createRpcBridge } from './transport/client.js';
+export { webProviderSession } from './transport/web-authorization.js';
+export { webMediaTransport } from './transport/web-media.js';
+export { webChatTransport } from './transport/web-chat.js';
+export { TransportError } from './transport/frames.js';
+export { linkModelDiagnostics, measureModelStage, readModelJson, recordStage as recordModelStage } from './transport/diagnostics.js';
+export { createModelExecution } from './execution/execution.js';
+export { recoverModelExecution } from './execution/journal.js';
+export { ModelContractError } from './contracts/values.js';
+export { createChatRequest, previewChatRequest } from './contracts/chat-request.js';
+export { createResponseAggregator } from './responses/aggregate.js';
+export { parseModelJson } from './responses/structured.js';
+export { preflightModelMigration } from './migration/preflight.js';
+export { restoreTextDraft, restoreProviderSelection } from './migration/bindings.js';
+export { createModelResolver } from './resolution/resolver.js';
+export { grantVersion } from './resolution/plan.js';
+export { createModelClient, publicRejection, mediaRejection } from './client.js';
+export { createModelRegistry } from './profiles/registry.js';
+export { emptyLibrary, flattenProfile, libraryPackage, previewLibrary, repairLibrarySubset, templateCatalog } from './profiles/library.js';
+export { createMediaPlan, createMediaPreparation, mediaProfile, resolveSizeIntent } from './media/plan.js';
+export { aggregateMediaResult, createMediaDelivery } from './media/results.js';
+export { submitTask, getTask, stopMediaTask, cancelMediaTask, createMediaPoller } from './media/tasks.js';

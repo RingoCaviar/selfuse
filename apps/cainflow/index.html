@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CainFlow Web</title>
+    <style>
+        #web-upgrade-notice {
+            position: fixed;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            width: max-content;
+            max-width: 90vw;
+            padding: 10px 14px;
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-node);
+            color: var(--text-primary);
+            background: var(--bg-modal);
+            box-shadow: var(--shadow-drawer);
+            font-size: 14px;
+            pointer-events: none;
+        }
+        #web-workflow-notice {
+            margin: 20px auto auto;
+            padding: 16px;
+            width: min(440px, 94vw);
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-node);
+            background: var(--bg-modal);
+            box-shadow: var(--shadow-drawer);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+        }
+        #web-workflow-notice::backdrop { background: rgb(0 0 0 / 12%); }
+        #web-workflow-notice div { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 12px; }
+        #web-workflow-notice button[hidden] { display: none; }
+    </style>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <div id="web-upgrade-notice" role="status" hidden></div>
+    <main id="web-startup">
+        <h1>CainFlow Web</h1>
+        <p id="startup-status" role="status">正在检查站点配置…</p>
+        <button type="button" hidden>重试</button>
+    </main>
+    <script type="module">
+        const status = document.getElementById('startup-status');
+        const recovery = document.getElementById('web-startup');
+        const retry = recovery.querySelector('button');
+        retry.onclick = () => location.reload();
+        try {
+            const { target, siteId, shellPath } = await import('./releases/a98b6717f7f3e251f14dbf79/js/app/web-config.js');
+            if (target !== 'web' || typeof siteId !== 'string' || !/^[a-z0-9-]{1,64}$/.test(siteId)) {
+                throw new Error('Invalid Web configuration');
+            }
+            Object.defineProperty(window, '__cainflowRuntime', {
+                value: Object.freeze({ target, siteId })
+            });
+            status.textContent = '正在读取此浏览器中的网页草稿…';
+            const { startWeb } = await import('./releases/a98b6717f7f3e251f14dbf79/js/app/web-bootstrap.js');
+            await startWeb(window.__cainflowRuntime, shellPath);
+            window.__cainflowAppReady = true;
+            recovery.hidden = true;
+        } catch (error) {
+            window.__cainflowAppReady = false;
+            window.__cainflowBootstrapError = error.message;
+            status.textContent = window.__cainflowRuntime
+                ? '无法打开网页画布，已停止写入。请检查站点存储权限及部署文件后重试。' + error.message
+                : '站点配置缺失或无效，已停止启动。请联系站点管理员检查部署文件。';
+            document.body.replaceChildren(recovery);
+            document.documentElement.removeAttribute('data-canvas-load-state');
+            retry.hidden = false;
+        }
+    </script>
+</body>
+</html>

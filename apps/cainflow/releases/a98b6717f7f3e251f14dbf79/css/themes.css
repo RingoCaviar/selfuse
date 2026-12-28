@@ -1,0 +1,72 @@
+@import './themes/shared.css';
+@import './themes/dark.css';
+@import './themes/pro.css';
+@import './themes/paper.css';
+@import './themes/light.css';
+@import './themes/glass-light.css';
+@import './themes/glass-dark.css';
+@import './themes/pink.css';
+
+/* Theme entry for CainFlow.
+ * New themes should prefer assigning shared panel tokens in the theme file first,
+ * and only add component-specific overrides for truly unique visuals.
+ */
+
+/* Compact rows use a single active marker and restrained surface contrast. */
+#workflow-list .workflow-item {
+    background: color-mix(in srgb, var(--bg-canvas) 97%, var(--text-main)) !important;
+    border: 1px solid color-mix(in srgb, var(--bg-canvas) 88%, var(--text-main)) !important;
+    border-radius: 4px;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+#workflow-list .workflow-item.is-open {
+    background: color-mix(in srgb, var(--bg-canvas) 94%, var(--text-main)) !important;
+}
+
+#workflow-list .workflow-item:hover {
+    background: color-mix(in srgb, var(--bg-canvas) 90%, var(--text-main)) !important;
+    border-color: color-mix(in srgb, var(--bg-canvas) 75%, var(--text-main)) !important;
+    --workflow-item-hover-offset: 0px;
+}
+
+#workflow-list .workflow-item.is-active {
+    background: color-mix(in srgb, var(--bg-canvas) 84%, var(--text-main)) !important;
+    border-color: color-mix(in srgb, var(--bg-canvas) 80%, var(--text-main)) !important;
+}
+
+#workflow-list .workflow-item.is-active:hover {
+    background: color-mix(in srgb, var(--bg-canvas) 80%, var(--text-main)) !important;
+}
+
+#workflow-list .workflow-item::before {
+    display: none;
+}
+
+#workflow-list .workflow-item.is-active::before {
+    display: block;
+    width: 2px;
+    background: var(--accent-primary);
+}
+
+#workflow-list .workflow-item.is-selected,
+#workflow-list .workflow-item.is-dragging {
+    border-color: var(--accent-primary) !important;
+}
+
+#workflow-list .workflow-item.is-dragging {
+    border-style: dashed !important;
+}
+
+#workflow-list .workflow-item:not(.is-open) .workflow-item-name {
+    color: color-mix(in srgb, var(--text-main) 80%, var(--bg-canvas));
+}
+
+/* WebGL reads these resolved colors as well as the surrounding stage surface. */
+html[data-app-theme] .camera-control-editor-panel .camera-control-stage {
+    background: var(--bg-canvas);
+    color: var(--accent-primary);
+    border-color: var(--text-dim);
+}

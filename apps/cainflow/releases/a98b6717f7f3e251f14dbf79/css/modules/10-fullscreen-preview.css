@@ -1,0 +1,305 @@
+/* ===== Fullscreen Overlay ===== */
+.fullscreen-overlay {
+    --preview-scrim-color: 30 32 36;
+    position: fixed;
+    inset: var(--app-chrome-top-offset, 0px) 0 0 var(--app-chrome-left-offset, 0px);
+    background: rgb(var(--preview-scrim-color) / 76%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: var(--layer-immersive);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    overflow: hidden;
+}
+
+.fullscreen-overlay.active {
+    opacity: 1;
+}
+
+.fullscreen-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.fullscreen-stage > :is(.preview-zoom-controls, .preview-action-status) {
+    grid-area: 1 / 1 / 2 / 2;
+}
+
+.fullscreen-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition);
+    z-index: 10;
+}
+
+.fullscreen-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Draw button in fullscreen preview */
+.fullscreen-paint-btn {
+    position: absolute;
+    top: 16px;
+    right: 72px;
+    /* Next to close button */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition);
+    z-index: 10;
+}
+
+.fullscreen-paint-btn:hover {
+    background: var(--accent-cyan);
+    color: black;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+.fullscreen-copy-btn, .fullscreen-download-btn {
+    position: absolute;
+    top: 16px;
+    right: 72px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition);
+    z-index: 10;
+}
+
+.fullscreen-copy-btn:hover, .fullscreen-download-btn:hover {
+    background: var(--accent-cyan);
+    color: black;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+.fullscreen-overlay.has-paint-action .fullscreen-copy-btn {
+    right: 128px;
+}
+
+.fullscreen-overlay.has-crop-action .fullscreen-copy-btn {
+    right: 184px;
+}
+
+.fullscreen-description-btn {
+    position: absolute;
+    top: 16px;
+    right: 128px;
+    z-index: 10;
+    min-width: 44px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+}
+
+.fullscreen-overlay.has-paint-action .fullscreen-description-btn { right: 184px; }
+.fullscreen-overlay.has-crop-action .fullscreen-description-btn { right: 240px; }
+.fullscreen-description-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+.fullscreen-description-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    width: min(440px, calc(100vw - 32px));
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: #202127;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.fullscreen-description-dialog.hidden { display: none; }
+.fullscreen-description-dialog label { display: block; margin-bottom: 10px; font-weight: 600; }
+.fullscreen-description-dialog textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 128px;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: #121318;
+    color: #fff;
+    font: inherit;
+}
+.fullscreen-description-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.fullscreen-description-actions button { padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 7px; background: #33353d; color: #fff; cursor: pointer; }
+.fullscreen-description-actions .fullscreen-description-confirm { border-color: var(--accent-cyan); background: var(--accent-cyan); color: #071217; }
+
+.fullscreen-image-context-menu {
+    position: fixed;
+    z-index: 12;
+    --menu-text: white;
+    --menu-hover-bg: rgba(255, 255, 255, 0.12);
+    padding: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(20, 20, 24, 0.94);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+.fullscreen-img-wrapper {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.fullscreen-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: none;
+}
+
+.fullscreen-thumb-rail {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgb(var(--preview-scrim-color) / 28%);
+}
+
+.fullscreen-thumb-track {
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+
+.fullscreen-thumb-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.fullscreen-thumb-track::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+}
+
+.fullscreen-thumb-item {
+    flex: none;
+    width: clamp(56px, 10vmin, 88px);
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.82);
+    opacity: 0.78;
+}
+
+.fullscreen-thumb-item:hover {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.fullscreen-thumb-item.is-active {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.fullscreen-thumb-item:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+
+.fullscreen-thumb-item:not(:has(img))::before {
+    content: "";
+}
+
+.fullscreen-thumb-item:not(:has(img))::before,
+.fullscreen-thumb-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    pointer-events: none;
+}
+
+.fullscreen-thumb-label {
+    font-size: 11px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+/* ===== Responsive adjustments ===== */
+@media (max-width: 768px) {
+    .logo span {
+        display: none;
+    }
+
+    #toolbar {
+        padding: 6px 12px;
+        gap: 8px 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .fullscreen-stage > .preview-action-status:not([hidden]) { bottom: 72px; }
+}
+
+.fullscreen-overlay.fullscreen-ignore-chrome {
+    inset: 0;
+}

@@ -1,0 +1,34 @@
+{
+  "id": "google-generate-content",
+  "name": "Google Gemini",
+  "version": 2,
+  "task": "chat",
+  "adapter": "google-generate-content",
+  "path": "/v1beta/models/{model}:generateContent",
+  "method": "POST",
+  "auth": "google",
+  "request": {},
+  "output": {},
+  "parameters": {
+    "reasoning.effort": ["minimal", "low", "medium", "high"]
+  },
+  "encodes": [
+    "chat",
+    "instructions",
+    "stream",
+    "tools",
+    "image",
+    "file",
+    "search.web",
+    "temperature",
+    "topP",
+    "maxOutputTokens",
+    "reasoning.effort",
+    "reasoning.enabled",
+    "json",
+    "json_schema",
+    "audio",
+    "video"
+  ],
+  "completion": "terminal"
+}
