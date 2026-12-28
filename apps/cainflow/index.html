@@ -54,7 +54,7 @@
         const retry = recovery.querySelector('button');
         retry.onclick = () => location.reload();
         try {
-            const { target, siteId, shellPath } = await import('./releases/a98b6717f7f3e251f14dbf79/js/app/web-config.js');
+            const { target, siteId, shellPath } = await import('./releases/9cf80e9bfbab5b95b32fed5a/js/app/web-config.js');
             if (target !== 'web' || typeof siteId !== 'string' || !/^[a-z0-9-]{1,64}$/.test(siteId)) {
                 throw new Error('Invalid Web configuration');
             }
@@ -62,7 +62,7 @@
                 value: Object.freeze({ target, siteId })
             });
             status.textContent = '正在读取此浏览器中的网页草稿…';
-            const { startWeb } = await import('./releases/a98b6717f7f3e251f14dbf79/js/app/web-bootstrap.js');
+            const { startWeb } = await import('./releases/9cf80e9bfbab5b95b32fed5a/js/app/web-bootstrap.js');
             await startWeb(window.__cainflowRuntime, shellPath);
             window.__cainflowAppReady = true;
             recovery.hidden = true;
