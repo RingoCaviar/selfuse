@@ -5,7 +5,7 @@ export function createSystemNotificationService({
     platformRef = typeof navigator !== 'undefined' ? (navigator.userAgentData?.platform || navigator.platform || '') : '',
     desktopRef = typeof globalThis !== 'undefined' ? globalThis.__cainflowDesktop : null,
     consoleRef = console,
-    serviceWorkerUrl = './releases/f571a992d2d4f628811de149/js/services/notification-sw.js',
+    serviceWorkerUrl = './releases/ca01991ffaf8c6172adcca26/js/services/notification-sw.js',
     web = globalThis.__cainflowRuntime?.target === 'web',
     nativeNotificationUrl = '/api/system-notification'
 } = {}) {
