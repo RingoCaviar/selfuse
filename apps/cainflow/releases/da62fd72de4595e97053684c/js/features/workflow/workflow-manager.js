@@ -368,20 +368,26 @@ export function createWorkflowManagerApi({
         if (outcome.documentPersisted && getWorkflowSaveState(id).pendingEdits) message += '。另有新修改待写入';
         const quiet = outcome.documentPersisted && !outcome.missingAsset && outcome.attempts === 1
             && ['pending-references', 'pending-release'].includes(outcome.mediaStatus);
-        return { id, label, quiet, message: `工作流「${tab.name}」${message}` };
+        return { id, label, quiet, mcpConflict: outcome.mcpConflict, message: `工作流「${tab.name}」${message}` };
     }
 
     function createSaveRetry(warning, inList) {
         const retry = documentRef.createElement('button');
         retry.type = 'button';
         retry.className = inList ? 'workflow-save-retry' : 'btn btn-secondary';
-        retry.textContent = inList ? warning.label + ' · 重试' : '重试';
+        const action = warning.mcpConflict ? '重新打开' : '重试';
+        retry.textContent = inList ? warning.label + ' · ' + action : action;
         retry.title = warning.message;
-        retry.setAttribute('aria-label', warning.message + '，重试');
+        retry.setAttribute('aria-label', warning.message + '，' + action);
         retry.addEventListener('click', async event => {
             event.stopPropagation();
             retry.disabled = true;
-            try { await flushAutosave([warning.id]); } finally { retry.disabled = false; }
+            try {
+                if (warning.mcpConflict) {
+                    const tab = state.workflowTabs.find(tab => tab.workflowId === warning.id);
+                    if (tab) await reopenWorkflowFromFile(tab.name);
+                } else await flushAutosave([warning.id]);
+            } finally { retry.disabled = false; }
         });
         return retry;
     }
@@ -588,6 +594,32 @@ export function createWorkflowManagerApi({
         return `wf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 11)}`;
     }
 
+    async function recoverMcpConflict(tab) {
+        const id = tab.workflowId;
+        const version = autosave.pendingVersion(id);
+        const current = () => getWorkflowTab(tab.name) === tab && tab.workflowId === id
+            && autosave.pendingVersion(id) === version;
+        const confirmed = await confirmWorkflowDelete({
+            title: '重新打开工作流',
+            message: `Canvas MCP 已更新「${tab.name}」。要载入已保存的版本吗？`,
+            note: '重新打开会放弃当前窗口未保存的修改。需要保留时，请先取消并选择“另存为”。',
+            yesText: '放弃修改并重新打开', noText: '取消', focusCancel: true
+        });
+        if (!confirmed || !current()) return { ok: false };
+        const ok = await workflowTargetActivator.activate(tab.name, {
+            reloadFromFile: true, expectedWorkflowId: id, isCurrent: current
+        });
+        // Only retire the rejected draft after the replacement view has committed.
+        if (ok && autosave.pendingVersion(id) === version) {
+            autosave.forget(id);
+            if (saveOutcomes.get(id)?.mcpConflict) saveOutcomes.delete(id);
+            refreshWorkflowCardState(tab.name);
+            await occupancy.sync();
+            await saveSession();
+        }
+        return { ok, handled: ok };
+    }
+
     async function mutateWorkflowThroughDesk(operation) {
         if (operation.kind === 'relabel-many') {
             const ids = operation.changes.map(change => change.workflowId);
@@ -633,9 +665,17 @@ export function createWorkflowManagerApi({
             saveOutcomes.set(operation.workflowId, outcome);
             return { ok: outcome.ok };
         }
+        if (operation.kind === 'reload' && autosave.isPending(operation.workflowId)
+            && saveOutcomes.get(operation.workflowId)?.mcpConflict) {
+            return recoverMcpConflict(tab);
+        }
         if (operation.kind !== 'save' && operation.kind !== 'close') {
             const saved = await flushAutosave([operation.workflowId]);
-            if (saved.results.some(result => result.status !== 'committed')) return { ok: false };
+            if (saved.results.some(result => result.status !== 'committed')) {
+                if (!saveOutcomes.get(operation.workflowId)?.mcpConflict) return { ok: false };
+                if (operation.kind === 'reload') return recoverMcpConflict(tab);
+                if (operation.kind !== 'save-as' || typeof operation.persist !== 'function') return { ok: false };
+            }
         }
         if (operation.kind === 'rename' || operation.kind === 'move') {
             const previousName = tab.name;
@@ -1107,7 +1147,7 @@ export function createWorkflowManagerApi({
                 const sameWorkflow = persistedWorkflow?.workflowId === data?.workflowId;
                 if (sameWorkflow && Number.isSafeInteger(mcpRevision)
                     && mcpRevision > expectedRevision && mcpRevision <= persistedRevision) {
-                    result = { ...result, message: 'Canvas MCP 已修改此工作流，请重新载入已保存的版本，或使用“另存为”保留当前修改' };
+                    result = { ...result, mcpConflict: true };
                 } else if (sameWorkflow && Number.isSafeInteger(persistedRevision) && persistedRevision >= 0
                     && expectedRevision === 0 && matchesLegacySaveBase(migrationKey, persistedWorkflow)) {
                     const attemptedRevision = preparedWorkflow.mediaOwnershipRevision;
@@ -1153,11 +1193,14 @@ export function createWorkflowManagerApi({
                     await migration?.rollback();
                     pendingLegacyMediaMigrations.delete(migrationKey);
                 }
-                const error = new Error(publicationUnknown ? '写入结果待确认，请核对已保存的版本，或另存为保留修改'
+                const mcpConflict = result?.status === 409 && (result.mcpConflict === true
+                    || result.detail === 'Workflow was changed by Canvas MCP; reload the saved workflow before saving');
+                const error = new Error(mcpConflict ? 'Canvas MCP 已修改此工作流，请重新载入已保存的版本，或使用“另存为”保留当前修改'
+                    : publicationUnknown ? '写入结果待确认，请核对已保存的版本，或另存为保留修改'
                     : result?.message || result?.detail || '工作流文件写入失败');
                 if (!returnOutcome) showToast(error.message, 'error');
                 if (!returnOutcome) return false;
-                const outcome = { ok: false, documentPersisted: false, publicationUnknown, error, status: result?.status,
+                const outcome = { ok: false, documentPersisted: false, publicationUnknown, mcpConflict, error, status: result?.status,
                     documentRevision: preparedWorkflow.mediaOwnershipRevision, storageEpoch };
                 if (publicationUnknown) outcome.resume = () => finishPublishedWorkflow({
                     name, document: writeDocument, storageEpoch, migration, verify: true, publicationUnknown: true
@@ -1365,7 +1408,8 @@ export function createWorkflowManagerApi({
         message = '',
         note = '选择“是”会删除，选择“否”会保留。',
         yesText = '是',
-        noText = '否'
+        noText = '否',
+        focusCancel = false
     } = {}) {
         return openDialogStyle1({
             id: 'workflow-delete-dialog',
@@ -1375,8 +1419,8 @@ export function createWorkflowManagerApi({
             cancelActionId: 'cancel',
             documentRef,
             actions: [
-                { id: 'decline', label: noText, variant: 'secondary' },
-                { id: 'confirm', label: yesText, variant: 'primary', autofocus: true }
+                { id: 'decline', label: noText, variant: 'secondary', autofocus: focusCancel },
+                { id: 'confirm', label: yesText, variant: 'primary', autofocus: !focusCancel }
             ]
         });
     }
@@ -2466,8 +2510,14 @@ export function createWorkflowManagerApi({
 
         const names = await fetchWorkflows();
         const name = findNextUntitledName(names);
-        const data = getNewWorkflowData({ inheritCurrentCanvas });
+        if (retainUnnamedDraft && inheritCurrentCanvas) {
+            // The first run promotes the draft itself. Opening through openWorkflow
+            // would also archive it under the same name with a different ID.
+            const saved = await persistUnnamedDraft(name);
+            return saved && workflowTargetActivator.activate(name, saved);
+        }
 
+        const data = getNewWorkflowData({ inheritCurrentCanvas });
         const tab = {
             name,
             data,
@@ -3302,6 +3352,15 @@ export function createWorkflowManagerApi({
         }
     }
 
+    async function persistUnnamedDraft(name, canSwitch = () => true) {
+        const draft = getWorkflowPayload();
+        const snapshot = JSON.stringify(draft);
+        const isCurrent = () => canSwitch() && !getActiveWorkflowTab() && JSON.stringify(getWorkflowPayload()) === snapshot;
+        ensureWorkflowDocumentIdentity({ data: draft }, createWorkflowId);
+        if (!await saveWorkflowToFile(name, draft, { createOnly: true, isCurrent })) return false;
+        return { isCurrent, expectedWorkflowId: draft.workflowId };
+    }
+
     async function openWorkflow(name, { reloadFromFile = false, isCurrent, expectedWorkflowId } = {}) {
         if (state.canvasPlanApplying || state.historyTransitionInProgress) return false;
         // A Web visitor can start editing before opening a named workflow.
@@ -3314,12 +3373,9 @@ export function createWorkflowManagerApi({
                 return false;
             }
             const label = findNextUntitledName(names);
-            const draft = getWorkflowPayload();
-            const snapshot = JSON.stringify(draft);
-            const canSwitch = isCurrent || (() => true);
-            isCurrent = () => canSwitch() && !getActiveWorkflowTab() && JSON.stringify(getWorkflowPayload()) === snapshot;
-            ensureWorkflowDocumentIdentity({ data: draft }, createWorkflowId);
-            if (!await saveWorkflowToFile(label, draft, { createOnly: true, isCurrent })) return false;
+            const saved = await persistUnnamedDraft(label, isCurrent);
+            if (!saved) return false;
+            isCurrent = saved.isCurrent;
             showToast(`此前的网页草稿已保留为「${label}」`, 'info');
         }
         return workflowTargetActivator.activate(name, { reloadFromFile, isCurrent, expectedWorkflowId });
@@ -3726,8 +3782,7 @@ export function createWorkflowManagerApi({
         if (fallbackName) {
             return openWorkflow(fallbackName);
         }
-        await ensureActiveWorkflowExists({ inheritCurrentCanvas: useCurrentCanvas });
-        return true;
+        return ensureActiveWorkflowExists({ inheritCurrentCanvas: useCurrentCanvas });
     }
 
     function initWorkflow() {
