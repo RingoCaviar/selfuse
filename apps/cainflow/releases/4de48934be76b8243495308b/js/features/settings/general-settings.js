@@ -211,7 +211,7 @@ export function createGeneralSettings({ ctx, dialogs, systemNotificationApi = cr
     function playNotificationSound(isTest = false) {
         if (!isTest && !state.notificationsEnabled) return;
 
-        const soundPath = './releases/ca01991ffaf8c6172adcca26/sounds/Sweet_Resolution_notice.mp3';
+        const soundPath = './releases/4de48934be76b8243495308b/sounds/Sweet_Resolution_notice.mp3';
         const volume = state.notificationVolume !== undefined ? state.notificationVolume : 1.0;
 
         if (!state.notificationAudio) {

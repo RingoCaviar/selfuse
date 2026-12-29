@@ -203,7 +203,7 @@
             || document.documentElement.classList.contains('animations-disabled');
         retry.onclick = () => location.reload();
         try {
-            const { target, siteId, shellPath } = await import('./releases/ca01991ffaf8c6172adcca26/js/app/web-config.js');
+            const { target, siteId, shellPath } = await import('./releases/4de48934be76b8243495308b/js/app/web-config.js');
             if (target !== 'web' || typeof siteId !== 'string' || !/^[a-z0-9-]{1,64}$/.test(siteId)) {
                 throw new Error('Invalid Web configuration');
             }
@@ -212,7 +212,7 @@
             });
             recovery.dataset.stage = '1';
             status.textContent = '正在连接站点…';
-            const { startWeb } = await import('./releases/ca01991ffaf8c6172adcca26/js/app/web-bootstrap.js');
+            const { startWeb } = await import('./releases/4de48934be76b8243495308b/js/app/web-bootstrap.js');
             await startWeb(window.__cainflowRuntime, shellPath);
             window.__cainflowAppReady = true;
             if (reducedMotion()) {
